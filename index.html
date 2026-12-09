@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0D0D14">
+  <title>Arya Atendimento — Duas assistentes de IA no mesmo WhatsApp</title>
+  <meta name="description" content="Plataforma da Arya Technology para clínicas e escritórios de advocacia: uma assistente atende seus clientes no WhatsApp e outra atua como copiloto executiva do dono e da equipe.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1024 1024%22 width=%22100%25%22 height=%22100%25%22%3E%3Cdefs%3E%3ClinearGradient id=%22bgGrad%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23111111%22 /%3E%3Cstop offset=%2250%25%22 stop-color=%22%230A0A0A%22 /%3E%3Cstop offset=%22100%25%22 stop-color=%22%23050505%22 /%3E%3C/linearGradient%3E%3ClinearGradient id=%22leftBarGrad%22 x1=%2220%25%22 y1=%22100%25%22 x2=%2285%25%22 y2=%220%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23FFFFFF%22 /%3E%3Cstop offset=%2265%25%22 stop-color=%22%23F7F7F7%22 /%3E%3Cstop offset=%22100%25%22 stop-color=%22%23DCDCDC%22 /%3E%3C/linearGradient%3E%3ClinearGradient id=%22rightBarGrad%22 x1=%2220%25%22 y1=%220%25%22 x2=%2280%25%22 y2=%22100%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23BDBDBD%22 /%3E%3Cstop offset=%2235%25%22 stop-color=%22%23E5E5E5%22 /%3E%3Cstop offset=%22100%25%22 stop-color=%22%23EAEAEA%22 /%3E%3C/linearGradient%3E%3ClinearGradient id=%22foldShadowGrad%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%237A7A7A%22 /%3E%3Cstop offset=%22100%25%22 stop-color=%22%239E9E9E%22 /%3E%3C/linearGradient%3E%3ClinearGradient id=%22arrowTopGrad%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23E8E8E8%22 /%3E%3Cstop offset=%22100%25%22 stop-color=%22%23DCDCDC%22 /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%221024%22 height=%221024%22 fill=%22%23000000%22 /%3E%3Crect x=%2270%22 y=%2270%22 width=%22884%22 height=%22884%22 rx=%22185%22 ry=%22185%22 fill=%22url(%23bgGrad)%22 stroke=%22%232A2A2A%22 stroke-width=%226%22 /%3E%3Cpolygon points=%22602,333 820,694 711,694 546,421%22 fill=%22url(%23rightBarGrad)%22 /%3E%3Cpolygon points=%22602,333 567,456 546,421%22 fill=%22url(%23foldShadowGrad)%22 /%3E%3Cpolygon points=%22237,694 372,694 602,333 470,333%22 fill=%22url(%23leftBarGrad)%22 /%3E%3Cpolygon points=%22500,583 637,583 628,608 658,649%22 fill=%22url(%23arrowTopGrad)%22 /%3E%3Cpolygon points=%22500,583 658,649 612,649 592,694%22 fill=%22%23FFFFFF%22 /%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="lockup" href="#topo" aria-label="Arya Atendimento — início">
+        <svg class="mark" viewBox="232 328 594 372" aria-hidden="true">
+          <path fill="currentColor" opacity=".78" d="M602 333 820 694H711L546 421Z"/>
+          <path fill="currentColor" opacity=".5" d="M602 333 567 456 546 421Z"/>
+          <path fill="currentColor" d="M237 694H372L602 333H470Z"/>
+          <path fill="var(--glow)" d="M500 583H637L628 608 658 649 612 649 592 694Z"/>
+        </svg>
+        <svg class="word" viewBox="174 310 684 106" aria-hidden="true" fill="currentColor">
+          <path d="M176 414 264 312H290L378 414H346L277 334 208 414Z"/>
+          <path fill-rule="evenodd" d="M400 312H498C520 312 531 325 531 343 531 360 520 372 498 374L536 414H504L468 374H422V414H400ZM422 331V355H494C503 355 508 350 508 343 508 336 503 331 494 331Z"/>
+          <path d="M557 312H588L628 355 668 312H699L640 374V414H616V374Z"/>
+          <path d="M687 414 758 312H784L855 414H826L771 334 716 414Z"/>
+        </svg>
+        <span class="labs"><i class="spark" aria-hidden="true"></i>ATENDIMENTO</span>
+      </a>
+
+      <nav class="topnav" id="menu-principal" aria-label="Navegação principal">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#verticais">Verticais</a>
+        <a href="#planos">Planos</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a class="btn main small" href="https://wa.me/5511927456956?text=Ol%C3%A1%21%20Quero%20pedir%20uma%20demonstra%C3%A7%C3%A3o%20da%20Arya%20Atendimento." target="_blank" rel="noopener noreferrer">Pedir demonstração</a>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-drawer" aria-label="Abrir menu de navegação">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="menu-drawer" id="menu-drawer" hidden>
+      <div class="container menu-drawer-inner">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#verticais">Verticais</a>
+        <a href="#planos">Planos</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn main" href="https://wa.me/5511927456956?text=Ol%C3%A1%21%20Quero%20pedir%20uma%20demonstra%C3%A7%C3%A3o%20da%20Arya%20Atendimento." target="_blank" rel="noopener noreferrer">Pedir demonstração no WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="topo" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Arya Technology · Clínicas e Escritórios de Advocacia</p>
+          <h1 id="hero-title">Duas assistentes de IA no mesmo WhatsApp. Uma atende seus clientes. A outra responde a você.</h1>
+          <p class="hero-lead">
+            A <strong>Arya Atendente</strong> conversa com pacientes e clientes — agenda horários, tira dúvidas, envia lembretes e transfere para um humano quando necessário. No mesmo número, a <strong>Arya Assistente</strong> atua como copiloto do dono e da equipe para ensinar, consultar e governar o atendimento, com um Painel Web completo para operar as duas.
+          </p>
+
+          <div class="hero-cta-row">
+            <a class="btn main" href="https://wa.me/5511927456956?text=Ol%C3%A1%21%20Quero%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20da%20Arya%20Atendimento." target="_blank" rel="noopener noreferrer">
+              Pedir demonstração no WhatsApp
+            </a>
+            <a class="btn ghost" href="#como-funciona">Ver como funciona</a>
+          </div>
+
+          <ul class="hero-invariants" aria-label="Garantias arquiteturais da plataforma">
+            <li><span class="dot-ok" aria-hidden="true"></span>Mesmo número de WhatsApp</li>
+            <li><span class="dot-ok" aria-hidden="true"></span>Memória isolada por contato (LGPD)</li>
+            <li><span class="dot-ok" aria-hidden="true"></span>Controle humano a um clique</li>
+          </ul>
+        </div>
+
+        <!-- Assinatura visual interativa: Roteamento Duplo no Mesmo Número -->
+        <aside class="routing-console" aria-label="Simulador interativo do mesmo número com duas assistentes">
+          <div class="console-head">
+            <div class="console-number">
+              <span class="live-pill"><i class="spark" aria-hidden="true"></i>Roteamento ativo</span>
+              <span class="num console-phone" id="console-phone">+55 11 98420-0000</span>
+            </div>
+
+            <div class="scenario-switch" role="group" aria-label="Escolher exemplo de operação">
+              <button type="button" class="chip active" data-scenario="clinica" aria-pressed="true">Clínica</button>
+              <button type="button" class="chip" data-scenario="advocacia" aria-pressed="false">Advocacia</button>
+            </div>
+          </div>
+
+          <p class="console-caption">
+            O mesmo WhatsApp identifica se quem escreveu é um cliente final ou um telefone autorizado da equipe:
+          </p>
+
+          <div class="console-role-tabs" role="group" aria-label="Alternar visão da conversa">
+            <button type="button" class="role-tab active" data-console-view="both" aria-pressed="true">Lado a lado</button>
+            <button type="button" class="role-tab" data-console-view="atendente" aria-pressed="false">Arya Atendente</button>
+            <button type="button" class="role-tab" data-console-view="assistente" aria-pressed="false">Arya Assistente</button>
+          </div>
+
+          <div class="console-lanes" data-view="both">
+            <!-- Canal 1: Dono / Equipe -> Arya Assistente -->
+            <div class="lane lane-assistente">
+              <div class="lane-head">
+                <div>
+                  <span class="lane-tag">Telefone autorizado · Dono</span>
+                  <strong class="lane-name">Arya Assistente</strong>
+                </div>
+                <span class="lane-badge">Copiloto</span>
+              </div>
+
+              <div class="chat-stream">
+                <div class="bubble from-human">
+                  <span class="bubble-who">Você no WhatsApp</span>
+                  <p id="sim-owner-msg">Arya, a partir de hoje a consulta particular com a Dra. Helena passou para R$ 420. E quantos atendimentos temos amanhã?</p>
+                </div>
+                <div class="bubble from-ai">
+                  <span class="bubble-who">Arya Assistente</span>
+                  <p id="sim-assistente-reply">Regra de valor atualizada na base da Atendente. Amanhã há 9 horários confirmados e 2 aguardando confirmação.</p>
+                </div>
+              </div>
+
+              <div class="lane-action">
+                <button type="button" class="btn small sync-btn" id="sim-apply-btn" aria-pressed="false">
+                  <i class="spark" aria-hidden="true"></i>
+                  <span id="sim-apply-label">Simular regra aplicada na Atendente</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Conector em ação -->
+            <div class="lane-bridge" id="sim-bridge" aria-live="polite">
+              <span class="bridge-line" aria-hidden="true"></span>
+              <span class="bridge-status" id="sim-bridge-text">Pronta para sincronizar</span>
+              <span class="bridge-line" aria-hidden="true"></span>
+            </div>
+
+            <!-- Canal 2: Cliente final -> Arya Atendente -->
+            <div class="lane lane-atendente">
+              <div class="lane-head">
+                <div>
+                  <span class="lane-tag">Cliente final</span>
+                  <strong class="lane-name">Arya Atendente</strong>
+                </div>
+                <span class="lane-badge">Público</span>
+              </div>
+
+              <div class="chat-stream">
+                <div class="bubble from-human">
+                  <span class="bubble-who" id="sim-client-who">Paciente · +55 11 99104-••••</span>
+                  <p id="sim-client-msg">Oi! Qual o valor da consulta particular com a Dra. Helena e quais horários há quinta?</p>
+                </div>
+                <div class="bubble from-ai" id="sim-atendente-bubble">
+                  <span class="bubble-who">Arya Atendente</span>
+                  <p id="sim-atendente-reply">A consulta particular com a Dra. Helena é R$ 380. Tenho horários livres quinta às 10h e às 15h30. Qual você prefere?</p>
+                </div>
+              </div>
+
+              <div class="lane-foot">
+                <span>Memória isolada deste contato</span>
+                <span class="num" id="sim-guardrail-pill">Sem acesso a dados do dono</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== COMO FUNCIONA ==================== -->
+    <section class="section" id="como-funciona" aria-labelledby="como-funciona-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Arquitetura operacional</p>
+          <h2 id="como-funciona-title">Três peças trabalhando juntas sem misturar papéis</h2>
+          <p class="section-lead">
+            Enquanto o cliente conversa naturalmente pelo WhatsApp de sempre, você e sua equipe mantêm o controle sobre agenda, regras de resposta e repasse humano.
+          </p>
+        </div>
+
+        <div class="three-pillars">
+          <article class="pillar-card reveal">
+            <div class="pillar-top">
+              <span class="pillar-step num">01</span>
+              <span class="pillar-tag">Para seus clientes</span>
+            </div>
+            <h3>Arya Atendente</h3>
+            <p>
+              Recepciona pacientes e clientes no WhatsApp da empresa. Responde dúvidas usando apenas a base aprovada por você, consulta horários livres, agenda atendimentos, envia lembretes e transfere para um atendente humano quando o caso pede.
+            </p>
+            <ul class="check-list">
+              <li>Agendamento conectado ao Google Calendar ou agenda própria</li>
+              <li>Envio de lembretes automáticos antes do compromisso</li>
+              <li>Repasse imediato para humano após assunto sensível ou falha</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card reveal">
+            <div class="pillar-top">
+              <span class="pillar-step num">02</span>
+              <span class="pillar-tag active-tag"><i class="spark" aria-hidden="true"></i>Para o dono e equipe</span>
+            </div>
+            <h3>Arya Assistente</h3>
+            <p>
+              Reconhece telefones autorizados no mesmo número de WhatsApp e entra no modo copiloto executivo. Informa quem está agendado no dia, resume o movimento e permite ensinar novas regras para a Atendente por mensagem direta.
+            </p>
+            <ul class="check-list">
+              <li>Isolada da memória dos clientes — zero vazamento entre contatos</li>
+              <li>Ensina preços, horários, endereço e FAQs sem abrir formulários</li>
+              <li>Consulta rápida da operação direto do celular do gestor</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card reveal">
+            <div class="pillar-top">
+              <span class="pillar-step num">03</span>
+              <span class="pillar-tag">Governança web</span>
+            </div>
+            <h3>Painel Web único</h3>
+            <p>
+              A equipe acompanha conversas em andamento, assume ou devolve qualquer atendimento com um clique, ajusta profissionais, horários, base de conhecimento e permissões em um ambiente claro.
+            </p>
+            <ul class="check-list">
+              <li>Assumir e devolver conversa sem perder o contexto</li>
+              <li>Configuração clara de profissionais, especialidades e horários</li>
+              <li>Acesso restrito por perfil de operação</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Preview estruturado do Painel Web -->
+        <div class="panel-showcase reveal" aria-label="Visão estruturada do Painel Web da Arya Atendimento">
+          <div class="panel-topbar">
+            <div class="panel-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="panel-title">Painel Web · Arya Atendimento</span>
+            <span class="live-pill"><i class="spark" aria-hidden="true"></i>WhatsApp conectado</span>
+          </div>
+
+          <div class="panel-body">
+            <div class="panel-nav" aria-hidden="true">
+              <div class="panel-nav-item current">Conversas <span class="mini-count num">2</span></div>
+              <div class="panel-nav-item">Agenda</div>
+              <div class="panel-nav-item">Conhecimento</div>
+              <div class="panel-nav-item">Arya Assistente</div>
+              <div class="panel-nav-item">Equipe</div>
+            </div>
+
+            <div class="panel-threads">
+              <div class="thread-item active">
+                <div class="thread-row">
+                  <strong>Mariana Alves</strong>
+                  <span class="num">14:12</span>
+                </div>
+                <p>Pedido de remarcação · encaminhado</p>
+                <span class="status-pill warn">Esperando humano</span>
+              </div>
+              <div class="thread-item">
+                <div class="thread-row">
+                  <strong>Carlos Eduardo</strong>
+                  <span class="num">14:04</span>
+                </div>
+                <p>Consulta quinta às 15h30 confirmada</p>
+                <span class="status-pill ok">Agendado pela Arya</span>
+              </div>
+              <div class="thread-item">
+                <div class="thread-row">
+                  <strong>Fernanda Lima</strong>
+                  <span class="num">13:47</span>
+                </div>
+                <p>Dúvida sobre preparo e convênios</p>
+                <span class="status-pill">Respondido</span>
+              </div>
+            </div>
+
+            <div class="panel-detail">
+              <div class="panel-detail-head">
+                <div>
+                  <strong>Mariana Alves</strong>
+                  <span class="quiet-inline">Memória isolada · LGPD</span>
+                </div>
+                <span class="mock-action">Assumir conversa</span>
+              </div>
+              <div class="panel-detail-notes">
+                <div class="detail-note">
+                  <span class="detail-label">Resumo para a equipe</span>
+                  <p>Solicitou antecipar retorno clínico com documentação de exame. A Arya Atendente coletou os dados e transferiu para atendimento humano conforme regra de segurança.</p>
+                </div>
+                <div class="detail-meta-grid">
+                  <div>
+                    <span class="detail-label">Agenda conectada</span>
+                    <strong>Google Calendar sincronizado</strong>
+                  </div>
+                  <div>
+                    <span class="detail-label">Última instrução da Assistente</span>
+                    <strong>Regra de tolerância de 15 min ativa</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VERTICAIS ==================== -->
+    <section class="section" id="verticais" aria-labelledby="verticais-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Especializada desde o primeiro dia</p>
+          <h2 id="verticais-title">Feita para clínicas e escritórios de advocacia no Brasil</h2>
+          <p class="section-lead">
+            Cada vertical traz fluxo de triagem, linguagem e travas de segurança próprias — sem improviso em áreas sensíveis.
+          </p>
+        </div>
+
+        <div class="tabs-shell reveal">
+          <div class="tablist" role="tablist" aria-label="Verticais atendidas pela Arya">
+            <button type="button" role="tab" id="tab-clinicas" aria-selected="true" tabindex="0" data-panel="panel-clinicas">
+              Clínicas e consultórios
+            </button>
+            <button type="button" role="tab" id="tab-advocacia" aria-selected="false" tabindex="-1" data-panel="panel-advocacia">
+              Escritórios de advocacia
+            </button>
+          </div>
+
+          <div class="tabpanels">
+            <div role="tabpanel" id="panel-clinicas" aria-labelledby="tab-clinicas" tabindex="0">
+              <div class="vertical-card">
+                <div class="vertical-main">
+                  <span class="vertical-kicker">Saúde, Nutrição e Estética</span>
+                  <h3>Recepção ágil para pacientes, sem ultrapassar limites clínicos</h3>
+                  <p>
+                    Organiza agendas por profissional e especialidade, responde dúvidas sobre valores particulares, convênios aceitos, endereço e preparo de consultas, e dispara lembretes automáticos para reduzir faltas.
+                  </p>
+                  <ul class="vertical-bullets">
+                    <li><strong>Agendamento por especialista:</strong> respeita duração de sessão, almoço e feriados cadastrados.</li>
+                    <li><strong>Lembretes e confirmação:</strong> avisa o paciente antes do horário e sinaliza cancelamentos no painel.</li>
+                    <li><strong>Base aprovada:</strong> informa apenas procedimentos, valores e orientações cadastrados pela clínica.</li>
+                  </ul>
+                </div>
+
+                <div class="vertical-guardrail">
+                  <span class="guardrail-label">Trava de segurança clínica</span>
+                  <p>
+                    A Arya Atendente nunca faz diagnóstico, não interpreta resultados de exames e não prescreve condutas. Diante de sintomas urgentes ou dúvidas médicas, transfere imediatamente para a equipe humana.
+                  </p>
+                  <div class="guardrail-example">
+                    <span>Exemplo no WhatsApp</span>
+                    <p>“Para avaliar seu exame ou orientar sobre medicação, vou passar sua conversa para a equipe de atendimento da clínica agora.”</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div role="tabpanel" id="panel-advocacia" aria-labelledby="tab-advocacia" hidden="until-found">
+              <div class="vertical-card">
+                <div class="vertical-main">
+                  <span class="vertical-kicker">Jurídico · Escritórios e Bancas</span>
+                  <h3>Triagem organizada de demandas e reuniões com postura ética</h3>
+                  <p>
+                    Recebe o contato inicial, identifica a área de atuação, agenda reuniões presenciais ou on-line com o advogado responsável e orienta o envio inicial de documentos sem sobrecarregar sócios e secretariado.
+                  </p>
+                  <ul class="vertical-bullets">
+                    <li><strong>Triagem por área de atuação:</strong> direciona o cliente conforme especialidades do escritório.</li>
+                    <li><strong>Agenda de sócios e associados:</strong> organiza reuniões iniciais e retornos no calendário de cada profissional.</li>
+                    <li><strong>Organização de atendimento:</strong> coleta contexto básico antes do humano assumir a negociação ou análise.</li>
+                  </ul>
+                </div>
+
+                <div class="vertical-guardrail">
+                  <span class="guardrail-label">Trava ética e de responsabilidade</span>
+                  <p>
+                    A Arya Atendente não promete resultado de ação judicial, não calcula prazos fatais por conta própria e não emite parecer jurídico autônomo. Casos específicos seguem direto para o advogado responsável.
+                  </p>
+                  <div class="guardrail-example">
+                    <span>Exemplo no WhatsApp</span>
+                    <p>“A análise jurídica do seu caso e eventuais prazos processuais são feitos diretamente pelo advogado na reunião agendada.”</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PLANOS ==================== -->
+    <section class="section" id="planos" aria-labelledby="planos-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Planos mensais</p>
+          <h2 id="planos-title">Escala previsível pelo volume real de conversas</h2>
+          <p class="section-lead">
+            Todos os planos incluem a Arya Atendente, a Arya Assistente no mesmo WhatsApp, Painel Web, agenda integrada e isolamento por contato.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="plan-card reveal">
+            <div class="plan-head">
+              <span class="plan-name">Essencial</span>
+              <p class="plan-sub">Para consultórios e escritórios em estruturação</p>
+            </div>
+
+            <div class="plan-price">
+              <span class="currency">R$</span>
+              <strong class="num">490</strong>
+              <span class="period">/mês</span>
+            </div>
+            <p class="plan-quota num">Até 500 atendimentos/mês · R$ 0,08 excedente</p>
+
+            <ul class="plan-features">
+              <li>1 número de WhatsApp conectado</li>
+              <li>Arya Atendente + Arya Assistente</li>
+              <li>Painel Web completo com controle humano</li>
+              <li>Agenda própria ou Google Calendar</li>
+              <li>Lembretes automáticos e base de conhecimento</li>
+            </ul>
+
+            <a class="btn plan-btn" href="https://wa.me/5511927456956?text=Ol%C3%A1%21%20Quero%20pedir%20uma%20demonstra%C3%A7%C3%A3o%20do%20plano%20Essencial%20%28R%24%20490%2Fm%C3%AAs%29%20da%20Arya%20Atendimento." target="_blank" rel="noopener noreferrer">
+              Pedir demonstração
+            </a>
+          </article>
+
+          <article class="plan-card featured reveal">
+            <div class="plan-head">
+              <div class="plan-title-row">
+                <span class="plan-name">Profissional</span>
+                <span class="plan-badge">Crescimento</span>
+              </div>
+              <p class="plan-sub">Para operações com CRM e fluxo contínuo</p>
+            </div>
+
+            <div class="plan-price">
+              <span class="currency">R$</span>
+              <strong class="num">790</strong>
+              <span class="period">/mês</span>
+            </div>
+            <p class="plan-quota num">Até 1.200 atendimentos/mês · R$ 0,08 excedente</p>
+
+            <ul class="plan-features">
+              <li>Tudo do plano Essencial</li>
+              <li>1.200 atendimentos mensais incluídos</li>
+              <li>Integração com CRM via webhook</li>
+              <li>Múltiplos profissionais na agenda</li>
+              <li>Acompanhamento operacional no Painel Web</li>
+            </ul>
+
+            <a class="btn main plan-btn" href="https://wa.me/5511927456956?text=Ol%C3%A1%21%20Quero%20pedir%20uma%20demonstra%C3%A7%C3%A3o%20do%20plano%20Profissional%20%28R%24%20790%2Fm%C3%AAs%29%20da%20Arya%20Atendimento." target="_blank" rel="noopener noreferrer">
+              Pedir demonstração
+            </a>
+          </article>
+
+          <article class="plan-card reveal">
+            <div class="plan-head">
+              <span class="plan-name">Clínica / Escritório</span>
+              <p class="plan-sub">Para multiunidades, sócios e alto volume</p>
+            </div>
+
+            <div class="plan-price">
+              <span class="currency">R$</span>
+              <strong class="num">1.290</strong>
+              <span class="period">/mês</span>
+            </div>
+            <p class="plan-quota num">Até 3.000 atendimentos/mês · R$ 0,08 excedente</p>
+
+            <ul class="plan-features">
+              <li>Tudo do plano Profissional</li>
+              <li>3.000 atendimentos mensais incluídos</li>
+              <li>Múltiplos números de WhatsApp</li>
+              <li>Integração com CRM via webhook</li>
+              <li>Estrutura para várias especialidades ou unidades</li>
+            </ul>
+
+            <a class="btn plan-btn" href="https://wa.me/5511927456956?text=Ol%C3%A1%21%20Quero%20pedir%20uma%20demonstra%C3%A7%C3%A3o%20do%20plano%20Cl%C3%ADnica%2FEscrit%C3%B3rio%20%28R%24%201.290%2Fm%C3%AAs%29%20da%20Arya%20Atendimento." target="_blank" rel="noopener noreferrer">
+              Pedir demonstração
+            </a>
+          </article>
+        </div>
+
+        <p class="billing-note">
+          <strong>Como contamos atendimentos:</strong> 1 atendimento equivale a 1 conversa iniciada com o cliente final no WhatsApp — e não a cada mensagem trocada dentro da conversa.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== FAQ ==================== -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-layout">
+        <div class="section-head reveal">
+          <p class="eyebrow">Dúvidas frequentes</p>
+          <h2 id="faq-title">Perguntas diretas sobre como a Arya opera no dia a dia</h2>
+          <p class="section-lead">
+            Respostas objetivas sobre número de WhatsApp, controle da equipe, segurança de dados e contratação.
+          </p>
+        </div>
+
+        <div class="accordion reveal" aria-labelledby="faq-title">
+          <details open>
+            <summary>Preciso trocar o número de WhatsApp da minha clínica ou escritório?</summary>
+            <div class="faq-answer">
+              <p>
+                Não. A Arya Atendimento opera no mesmo número de WhatsApp que seus clientes já usam. A plataforma separa automaticamente quem é cliente final e quem faz parte da lista de telefones autorizados da equipe.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Como a plataforma evita que um cliente fale com a assistente errada?</summary>
+            <div class="faq-answer">
+              <p>
+                Apenas os telefones cadastrados e autorizados no Painel Web acessam a Arya Assistente (a copiloto executiva). Qualquer outro contato que escreve para o mesmo número fala exclusivamente com a Arya Atendente, sem acesso a comandos internos nem à memória de terceiros.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>O que conta como 1 atendimento na franquia mensal do plano?</summary>
+            <div class="faq-answer">
+              <p>
+                1 atendimento equivale a 1 conversa com o cliente final no WhatsApp, não importa quantas mensagens sejam trocadas para tirar dúvidas ou concluir um agendamento. Interações da equipe com a Arya Assistente não competem com o limite de clientes finais de forma opaca.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Quando a equipe precisa entrar na conversa, como funciona a transferência?</summary>
+            <div class="faq-answer">
+              <p>
+                Sempre que a Arya identifica um assunto fora da base, um pedido explícito do cliente ou uma situação sensível (como sintomas clínicos ou demanda jurídica complexa), ela pausa a automação naquela conversa, sinaliza o atendimento no Painel Web e permite que o humano assuma e responda com todo o histórico visível.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Como os dados de pacientes e clientes ficam protegidos na LGPD?</summary>
+            <div class="faq-answer">
+              <p>
+                Cada empresa funciona em ambiente isolado (multi-tenant) e cada contato mantém memória própria, separada dos demais contatos. A Arya Atendente nunca cruza informações de um paciente ou cliente com outro atendimento.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Funciona com Google Calendar e com o CRM que já usamos?</summary>
+            <div class="faq-answer">
+              <p>
+                Sim. Todos os planos permitem usar a agenda integrada da própria plataforma ou conectar o Google Calendar por profissional. Nos planos Profissional (R$ 790/mês) e Clínica/Escritório (R$ 1.290/mês), você também conta com integração via webhook para conectar ao CRM.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Como faço para ver a Arya Atendimento funcionando para o meu negócio?</summary>
+            <div class="faq-answer">
+              <p>
+                Basta chamar a equipe da Arya Technology no WhatsApp <strong>+55 11 92745-6956</strong>. Fazemos uma demonstração guiada com foco na rotina da sua clínica ou escritório, apresentamos o painel ao vivo e alinhamos a implantação do plano ideal para o seu volume.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CTA FINAL ==================== -->
+    <section class="section" id="demonstracao" aria-labelledby="demo-title">
+      <div class="container">
+        <div class="demo-banner reveal">
+          <div class="demo-copy">
+            <span class="live-pill"><i class="spark" aria-hidden="true"></i>Atendimento comercial no WhatsApp</span>
+            <h2 id="demo-title">Veja as duas assistentes operando ao vivo para o seu fluxo</h2>
+            <p>
+              Converse diretamente com a Arya Technology pelo WhatsApp para agendar uma demonstração da Arya Atendimento aplicada à rotina da sua clínica ou escritório de advocacia.
+            </p>
+          </div>
+
+          <div class="demo-actions">
+            <a class="btn main" href="https://wa.me/5511927456956?text=Ol%C3%A1%21%20Quero%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20da%20Arya%20Atendimento." target="_blank" rel="noopener noreferrer">
+              Pedir demonstração pelo WhatsApp
+            </a>
+            <div class="phone-copy-box">
+              <span class="num">+55 11 92745-6956</span>
+              <button type="button" class="copy-btn" id="copy-phone-btn">Copiar número</button>
+              <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="lockup" aria-label="Arya Technology">
+          <svg class="mark" viewBox="232 328 594 372" aria-hidden="true">
+            <path fill="currentColor" opacity=".78" d="M602 333 820 694H711L546 421Z"/>
+            <path fill="currentColor" opacity=".5" d="M602 333 567 456 546 421Z"/>
+            <path fill="currentColor" d="M237 694H372L602 333H470Z"/>
+            <path fill="var(--glow)" d="M500 583H637L628 608 658 649 612 649 592 694Z"/>
+          </svg>
+          <span class="footer-name">Arya Technology · Arya Atendimento</span>
+        </span>
+        <p class="footer-meta">Plataforma multi-tenant de atendimento e copiloto executivo no WhatsApp para clínicas e escritórios de advocacia no Brasil.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#verticais">Verticais</a>
+        <a href="#planos">Planos</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://wa.me/5511927456956?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20a%20Arya%20Atendimento." target="_blank" rel="noopener noreferrer" class="num">WhatsApp +55 11 92745-6956</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

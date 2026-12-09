@@ -3,29 +3,29 @@
 (() => {
   const SCENARIOS = {
     clinica: {
-      phone: "+55 11 98420-0000",
+      phone: "WhatsApp da clínica (exemplo) · (11) 90000-0001",
       ownerMsg:
-        "Arya, a partir de hoje a consulta particular com a Dra. Helena passou para R$ 420. E quantos atendimentos temos amanhã?",
+        "Arya, a partir de hoje a consulta particular passou para R$ 420. Quantos atendimentos temos amanhã?",
       assistenteReply:
-        "Regra de valor atualizada na base da Atendente. Amanhã há 9 horários confirmados e 2 aguardando confirmação.",
-      clientWho: "Paciente · +55 11 99104-••••",
+        "Regra atualizada na base da Atendente. Amanhã há 9 horários confirmados e 2 aguardando confirmação.",
+      clientWho: "Paciente (exemplo)",
       clientMsg:
-        "Oi! Qual o valor da consulta particular com a Dra. Helena e quais horários há quinta?",
+        "Oi! Qual o valor da consulta particular e quais horários há quinta?",
       atendenteBefore:
-        "A consulta particular com a Dra. Helena é R$ 380. Tenho horários livres quinta às 10h e às 15h30. Qual você prefere?",
+        "A consulta particular é R$ 380. Tenho horários livres quinta às 10h e às 15h30. Qual você prefere?",
       atendenteAfter:
-        "A consulta particular com a Dra. Helena é R$ 420. Tenho horários livres quinta às 10h e às 15h30. Qual você prefere?",
+        "A consulta particular é R$ 420. Tenho horários livres quinta às 10h e às 15h30. Qual você prefere?",
       guardrail: "Sem acesso a dados do dono",
       applyLabelBefore: "Simular regra aplicada na Atendente",
       applyLabelAfter: "Regra aplicada (clique para voltar)"
     },
     advocacia: {
-      phone: "+55 11 97130-0000",
+      phone: "WhatsApp do escritório (exemplo) · (11) 90000-0002",
       ownerMsg:
-        "Arya, inclua nas orientações que a reunião inicial trabalhista pode ser on-line por vídeo. Quantas triagens entraram hoje?",
+        "Arya, inclua nas orientações que a reunião inicial trabalhista pode ser por vídeo. Quantas triagens entraram hoje?",
       assistenteReply:
         "Orientação atualizada na base da Atendente. Hoje entraram 6 triagens iniciais e 3 reuniões já têm horário reservado.",
-      clientWho: "Cliente · +55 11 98842-••••",
+      clientWho: "Cliente (exemplo)",
       clientMsg:
         "Boa tarde! Quero agendar uma primeira conversa sobre direito trabalhista. Precisa ser presencial?",
       atendenteBefore:
@@ -71,7 +71,7 @@
     bridge.classList.toggle("synced", ruleApplied);
     bridgeText.textContent = ruleApplied
       ? "Arya em ação · regra sincronizada"
-      : "Pronta para sincronizar";
+      : "Mesma base · Pronta para sincronizar";
 
     applyBtn.setAttribute("aria-pressed", String(ruleApplied));
     applyLabel.textContent = ruleApplied ? s.applyLabelAfter : s.applyLabelBefore;

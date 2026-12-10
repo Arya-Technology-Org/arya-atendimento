@@ -7,54 +7,80 @@
       ownerMsg:
         "Arya, a partir de hoje a consulta particular passou para R$ 420. Quantos atendimentos temos amanhã?",
       assistenteReply:
-        "Regra atualizada na base da Atendente. Amanhã há 9 horários confirmados e 2 aguardando confirmação.",
+        "Regra atualizada para R$ 420 na base da Atendente. Amanhã há 9 horários confirmados.",
       clientWho: "Paciente (exemplo)",
       clientMsg:
         "Oi! Qual o valor da consulta particular e quais horários há quinta?",
-      atendenteBefore:
-        "A consulta particular é R$ 380. Tenho horários livres quinta às 10h e às 15h30. Qual você prefere?",
-      atendenteAfter:
-        "A consulta particular é R$ 420. Tenho horários livres quinta às 10h e às 15h30. Qual você prefere?",
-      guardrail: "Sem acesso a dados do dono",
-      applyLabelBefore: "Simular regra aplicada na Atendente",
-      applyLabelAfter: "Regra aplicada (clique para voltar)"
+      atendenteReply:
+        "A consulta particular é R$ 420. Tenho horários livres quinta às 10h e às 15h30. Qual prefere?",
+      clientConfirm: "Pode reservar quinta às 15h30, por favor!",
+      atendenteBooked:
+        "Confirmado para quinta às 15h30. Lembrete automático programado antes da consulta.",
+      bookingBadge: "Agendado · Quinta 15h30 · Google Calendar",
+      floatActive: "Regra aplicada em tempo real",
+      floatBooked: "Agendado · Quinta 15h30 (Google Calendar)",
+      guardrail: "Sem acesso a dados do dono"
     },
     advocacia: {
       phone: "WhatsApp do escritório (exemplo) · (11) 90000-0002",
       ownerMsg:
         "Arya, inclua nas orientações que a reunião inicial trabalhista pode ser por vídeo. Quantas triagens entraram hoje?",
       assistenteReply:
-        "Orientação atualizada na base da Atendente. Hoje entraram 6 triagens iniciais e 3 reuniões já têm horário reservado.",
+        "Orientação de vídeo publicada na base da Atendente. Hoje entraram 6 triagens iniciais.",
       clientWho: "Cliente (exemplo)",
       clientMsg:
         "Boa tarde! Quero agendar uma primeira conversa sobre direito trabalhista. Precisa ser presencial?",
-      atendenteBefore:
-        "Fazemos atendimento inicial com a equipe trabalhista na unidade. Tenho horários amanhã às 11h e às 16h. Qual prefere?",
-      atendenteAfter:
-        "Você pode fazer a reunião inicial on-line por vídeo ou presencialmente. Tenho horários amanhã às 11h e às 16h. Qual prefere?",
-      guardrail: "Sem promessa de resultado de causa",
-      applyLabelBefore: "Simular regra aplicada na Atendente",
-      applyLabelAfter: "Regra aplicada (clique para voltar)"
+      atendenteReply:
+        "Você pode fazer a reunião inicial on-line por vídeo ou presencialmente. Há horários amanhã às 11h e às 16h. Qual prefere?",
+      clientConfirm: "Quero amanhã às 11h por vídeo, obrigado!",
+      atendenteBooked:
+        "Reunião reservada para amanhã às 11h por vídeo. O advogado responsável receberá o resumo inicial.",
+      bookingBadge: "Reunião · Amanhã 11h · Vídeo",
+      floatActive: "Orientação aplicada na Atendente",
+      floatBooked: "Reunião agendada · Amanhã 11h (Vídeo)",
+      guardrail: "Sem promessa de resultado de causa"
     }
   };
 
   let currentScenario = "clinica";
-  let ruleApplied = false;
+  let userPickedScenario = false;
+  let paused = false;
+  let runToken = 0;
 
-  const consoleRoot = document.querySelector(".routing-console");
+  const consoleRoot = document.getElementById("routing-console");
   const consolePhone = document.getElementById("console-phone");
   const ownerMsgEl = document.getElementById("sim-owner-msg");
+  const assistenteDots = document.getElementById("sim-assistente-dots");
   const assistenteReplyEl = document.getElementById("sim-assistente-reply");
-  const clientWhoEl = document.getElementById("sim-client-who");
-  const clientMsgEl = document.getElementById("sim-client-msg");
-  const atendenteReplyEl = document.getElementById("sim-atendente-reply");
-  const atendenteBubble = document.getElementById("sim-atendente-bubble");
-  const guardrailPill = document.getElementById("sim-guardrail-pill");
+
   const bridge = document.getElementById("sim-bridge");
   const bridgeText = document.getElementById("sim-bridge-text");
+
+  const clientWhoEl = document.getElementById("sim-client-who");
+  const clientWho2El = document.getElementById("sim-client-who-2");
+  const clientMsgEl = document.getElementById("sim-client-msg");
+  const atendenteBubble = document.getElementById("sim-atendente-bubble");
+  const atendenteDots = document.getElementById("sim-atendente-dots");
+  const atendenteReplyEl = document.getElementById("sim-atendente-reply");
+
+  const clientConfirmBubble = document.getElementById("sim-client-confirm-bubble");
+  const clientConfirmEl = document.getElementById("sim-client-confirm");
+  const bookedBubble = document.getElementById("sim-atendente-booked-bubble");
+  const bookedDots = document.getElementById("sim-booked-dots");
+  const bookedReplyEl = document.getElementById("sim-atendente-booked");
+  const bookingChip = document.getElementById("sim-booking-chip");
+  const guardrailPill = document.getElementById("sim-guardrail-pill");
+
   const applyBtn = document.getElementById("sim-apply-btn");
-  const applyLabel = document.getElementById("sim-apply-label");
+  const playToggleBtn = document.getElementById("sim-toggle-play");
+  const playLabel = document.getElementById("sim-play-label");
   const consoleLanes = document.querySelector(".console-lanes");
+
+  const floatBookingPill = document.getElementById("hero-float-booking");
+  const floatBookingText = document.getElementById("hero-float-booking-text");
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isMobileViewport = () => window.innerWidth <= 768;
 
   function retriggerClass(el, cls) {
     if (!el) return;
@@ -63,52 +89,217 @@
     el.classList.add(cls);
   }
 
-  function renderConsole(animateSwap = false, animateRule = false) {
-    const s = SCENARIOS[currentScenario];
-    if (!s || !consolePhone) return;
+  function setScenarioButtons(name) {
+    document.querySelectorAll("[data-scenario]").forEach((btn) => {
+      const active = btn.getAttribute("data-scenario") === name;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+  }
 
+  function applyStaticComplete(s) {
+    consoleRoot.setAttribute("data-phase", "booked");
+    assistenteDots.classList.remove("active");
+    assistenteReplyEl.textContent = s.assistenteReply;
+    bridge.classList.add("synced");
+    bridgeText.textContent = "Arya em ação · regra sincronizada";
+
+    atendenteBubble.removeAttribute("hidden");
+    atendenteBubble.classList.add("updated");
+    atendenteDots.classList.remove("active");
+    atendenteReplyEl.textContent = s.atendenteReply;
+
+    clientConfirmBubble.removeAttribute("hidden");
+    clientConfirmEl.textContent = s.clientConfirm;
+
+    bookedBubble.removeAttribute("hidden");
+    bookedDots.classList.remove("active");
+    bookedReplyEl.textContent = s.atendenteBooked;
+    bookingChip.removeAttribute("hidden");
+    bookingChip.textContent = s.bookingBadge;
+
+    if (floatBookingPill && floatBookingText) {
+      floatBookingPill.classList.add("is-booked");
+      floatBookingText.textContent = s.floatBooked;
+    }
+    if (applyBtn) applyBtn.setAttribute("aria-pressed", "true");
+  }
+
+  function resetScene(s) {
     consolePhone.textContent = s.phone;
     ownerMsgEl.textContent = s.ownerMsg;
-    assistenteReplyEl.textContent = s.assistenteReply;
     clientWhoEl.textContent = s.clientWho;
+    clientWho2El.textContent = s.clientWho;
     clientMsgEl.textContent = s.clientMsg;
     guardrailPill.textContent = s.guardrail;
 
-    atendenteReplyEl.textContent = ruleApplied ? s.atendenteAfter : s.atendenteBefore;
-    atendenteBubble.classList.toggle("updated", ruleApplied);
-    bridge.classList.toggle("synced", ruleApplied);
-    bridgeText.textContent = ruleApplied
-      ? "Arya em ação · regra sincronizada"
-      : "Mesma base · Pronta para sincronizar";
+    assistenteReplyEl.textContent = "";
+    assistenteDots.classList.remove("active");
+    bridge.classList.remove("synced");
+    bridgeText.textContent = "Aguardando instrução do dono";
 
-    applyBtn.setAttribute("aria-pressed", String(ruleApplied));
-    applyLabel.textContent = ruleApplied ? s.applyLabelAfter : s.applyLabelBefore;
+    atendenteBubble.setAttribute("hidden", "");
+    atendenteBubble.classList.remove("updated", "just-updated", "anim-in");
+    atendenteDots.classList.remove("active");
+    atendenteReplyEl.textContent = "";
 
-    if (animateSwap) retriggerClass(consoleRoot, "is-swapping");
-    if (animateRule && ruleApplied) retriggerClass(atendenteBubble, "just-updated");
-    else atendenteBubble.classList.remove("just-updated");
+    clientConfirmBubble.setAttribute("hidden", "");
+    clientConfirmBubble.classList.remove("anim-in");
+    clientConfirmEl.textContent = "";
+
+    bookedBubble.setAttribute("hidden", "");
+    bookedBubble.classList.remove("anim-in");
+    bookedDots.classList.remove("active");
+    bookedReplyEl.textContent = "";
+    bookingChip.setAttribute("hidden", "");
+    bookingChip.textContent = "";
+
+    if (floatBookingPill && floatBookingText) {
+      floatBookingPill.classList.remove("is-booked");
+      floatBookingText.textContent = s.floatActive;
+    }
+    if (applyBtn) applyBtn.setAttribute("aria-pressed", "false");
+  }
+
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  async function waitUnpaused(token) {
+    while (paused && token === runToken) {
+      await wait(120);
+    }
+    return token === runToken;
+  }
+
+  async function typeText(el, fullText, token, charMs) {
+    el.textContent = "";
+    const step = isMobileViewport() ? 2 : 1;
+    for (let i = step; i <= fullText.length + step; i += step) {
+      if (!(await waitUnpaused(token))) return false;
+      el.textContent = fullText.slice(0, i);
+      await wait(charMs);
+    }
+    el.textContent = fullText;
+    return token === runToken;
+  }
+
+  async function runAutoplayLoop(startImmediately = false) {
+    const token = ++runToken;
+    if (!consoleRoot || !consolePhone) return;
+
+    if (reducedMotion) {
+      const s = SCENARIOS[currentScenario];
+      resetScene(s);
+      applyStaticComplete(s);
+      return;
+    }
+
+    while (token === runToken) {
+      const s = SCENARIOS[currentScenario];
+      setScenarioButtons(currentScenario);
+      resetScene(s);
+
+      if (!startImmediately) {
+        retriggerClass(consoleRoot, "is-swapping");
+      }
+      startImmediately = false;
+
+      // 1. Arya Assistente digita resposta confirmando a regra
+      consoleRoot.setAttribute("data-phase", "assistente-typing");
+      assistenteDots.classList.add("active");
+      await wait(520);
+      if (!(await waitUnpaused(token))) return;
+      assistenteDots.classList.remove("active");
+      if (!(await typeText(assistenteReplyEl, s.assistenteReply, token, 18))) return;
+
+      // 2. Sincroniza a regra pela ponte violeta
+      consoleRoot.setAttribute("data-phase", "syncing");
+      bridge.classList.add("synced");
+      bridgeText.textContent = "Arya em ação · regra sincronizada";
+      if (applyBtn) applyBtn.setAttribute("aria-pressed", "true");
+      await wait(650);
+      if (!(await waitUnpaused(token))) return;
+
+      // 3. Arya Atendente responde cliente usando a regra recem-atualizada
+      consoleRoot.setAttribute("data-phase", "atendente-typing");
+      atendenteBubble.removeAttribute("hidden");
+      atendenteBubble.classList.add("updated", "anim-in");
+      atendenteDots.classList.add("active");
+      await wait(480);
+      if (!(await waitUnpaused(token))) return;
+      atendenteDots.classList.remove("active");
+      if (!(await typeText(atendenteReplyEl, s.atendenteReply, token, 17))) return;
+      retriggerClass(atendenteBubble, "just-updated");
+      await wait(500);
+      if (!(await waitUnpaused(token))) return;
+
+      // 4. Cliente escolhe horário -> Arya Atendente confirma agendamento
+      consoleRoot.setAttribute("data-phase", "client-reply");
+      clientConfirmBubble.removeAttribute("hidden");
+      clientConfirmBubble.classList.add("anim-in");
+      clientConfirmEl.textContent = s.clientConfirm;
+      await wait(550);
+      if (!(await waitUnpaused(token))) return;
+
+      consoleRoot.setAttribute("data-phase", "booked");
+      bookedBubble.removeAttribute("hidden");
+      bookedBubble.classList.add("anim-in");
+      bookedDots.classList.add("active");
+      await wait(450);
+      if (!(await waitUnpaused(token))) return;
+      bookedDots.classList.remove("active");
+      if (!(await typeText(bookedReplyEl, s.atendenteBooked, token, 16))) return;
+      bookingChip.removeAttribute("hidden");
+      bookingChip.textContent = s.bookingBadge;
+
+      if (floatBookingPill && floatBookingText) {
+        floatBookingPill.classList.add("is-booked");
+        floatBookingText.textContent = s.floatBooked;
+      }
+
+      // 5. Pausa de leitura antes de reiniciar / alternar cenário
+      await wait(3400);
+      if (!(await waitUnpaused(token))) return;
+
+      if (!userPickedScenario) {
+        currentScenario = currentScenario === "clinica" ? "advocacia" : "clinica";
+      }
+    }
   }
 
   document.querySelectorAll("[data-scenario]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const target = btn.getAttribute("data-scenario");
       if (!target || !SCENARIOS[target]) return;
+      userPickedScenario = true;
       currentScenario = target;
-      ruleApplied = false;
-
-      document.querySelectorAll("[data-scenario]").forEach((other) => {
-        const active = other === btn;
-        other.classList.toggle("active", active);
-        other.setAttribute("aria-pressed", String(active));
-      });
-      renderConsole(true, false);
+      paused = false;
+      if (playToggleBtn && playLabel) {
+        playToggleBtn.setAttribute("aria-pressed", "false");
+        playLabel.textContent = "Pausar";
+      }
+      consoleRoot.setAttribute("data-autoplay", "running");
+      runAutoplayLoop(false);
     });
   });
 
   if (applyBtn) {
     applyBtn.addEventListener("click", () => {
-      ruleApplied = !ruleApplied;
-      renderConsole(false, true);
+      paused = false;
+      if (playToggleBtn && playLabel) {
+        playToggleBtn.setAttribute("aria-pressed", "false");
+        playLabel.textContent = "Pausar";
+      }
+      consoleRoot.setAttribute("data-autoplay", "running");
+      runAutoplayLoop(false);
+    });
+  }
+
+  if (playToggleBtn && playLabel) {
+    playToggleBtn.addEventListener("click", () => {
+      paused = !paused;
+      playToggleBtn.setAttribute("aria-pressed", String(paused));
+      playLabel.textContent = paused ? "Retomar" : "Pausar";
+      consoleRoot.setAttribute("data-autoplay", paused ? "paused" : "running");
     });
   }
 
@@ -126,17 +317,56 @@
     });
   });
 
-  // ==================== HEADER ELEVATION ON SCROLL (DOCKER HUB) ====================
-  const topbar = document.getElementById("topbar");
-  function syncTopbar() {
-    if (topbar) topbar.classList.toggle("scrolled", window.scrollY > 12);
-  }
-  syncTopbar();
-  window.addEventListener("scroll", syncTopbar, { passive: true });
+  // Inicia chat digitando sozinho imediatamente no carregamento
+  runAutoplayLoop(true);
 
-  // ==================== SCROLL REVEAL (DOCKER HUB FADE-IN + TRANSLATE) ====================
+  // ==================== PROGRESSO DE SCROLL, HEADER & PARALLAX SUTIL (DESKTOP) ====================
+  const topbar = document.getElementById("topbar");
+  const rootStyle = document.documentElement.style;
+  let scrollTick = false;
+
+  function updateScrollEffects() {
+    scrollTick = false;
+    const y = window.scrollY;
+    if (topbar) topbar.classList.toggle("scrolled", y > 12);
+
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const progress = Math.min(1, Math.max(0, y / maxScroll));
+    rootStyle.setProperty("--scroll-progress", progress.toFixed(4));
+
+    if (!reducedMotion && !isMobileViewport()) {
+      const parallax = Math.min(24, Math.round(y * 0.04));
+      rootStyle.setProperty("--hero-parallax", `${parallax}px`);
+    } else {
+      rootStyle.setProperty("--hero-parallax", "0px");
+    }
+  }
+
+  updateScrollEffects();
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!scrollTick) {
+        scrollTick = true;
+        requestAnimationFrame(updateScrollEffects);
+      }
+    },
+    { passive: true }
+  );
+
+  // ==================== SPOTLIGHT POINTER NOS CARDS (APENAS DESKTOP HOVER) ====================
+  if (!reducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll(".spotlight-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+    });
+  }
+
+  // ==================== SCROLL REVEAL (DOCKER HUB + TRAVA DE VISIBILIDADE) ====================
   const revealTargets = Array.from(document.querySelectorAll(".fade-in"));
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (reducedMotion || !("IntersectionObserver" in window)) {
     revealTargets.forEach((el) => el.classList.add("visible"));
@@ -147,7 +377,7 @@
       revealTargets.forEach((el) => {
         if (el.classList.contains("visible")) return;
         const rect = el.getBoundingClientRect();
-        if (rect.top <= vh - 16 || atBottom) el.classList.add("visible");
+        if (rect.top <= vh - 12 || atBottom) el.classList.add("visible");
       });
     };
 
@@ -160,7 +390,7 @@
           }
         });
       },
-      { threshold: 0.05, rootMargin: "0px 0px -16px 0px" }
+      { threshold: 0.05, rootMargin: "0px 0px -12px 0px" }
     );
 
     revealTargets.forEach((el) => observer.observe(el));

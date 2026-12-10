@@ -72,24 +72,28 @@
         </a>
       </div>
     </div>
+    <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress-bar"></span></div>
   </header>
 
   <main id="conteudo-principal">
-    <!-- ==================== 1. HERO LUMINOSO (FIGMA) + CONSOLE DOCKER-STYLE ==================== -->
+    <!-- ==================== 1. HERO DINÂMICO (AUTOPLAY + FLOAT + PARALLAX) ==================== -->
     <section class="hero" id="topo" aria-labelledby="hero-title">
       <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-aura aura-1" aria-hidden="true"></div>
+      <div class="hero-aura aura-2" aria-hidden="true"></div>
+
       <div class="container hero-container">
         <div class="hero-intro">
-          <p class="eyebrow-pill">Arya Technology · IA para Clínicas e Escritórios de Advocacia</p>
-          <h1 id="hero-title">
+          <p class="eyebrow-pill hero-stagger" style="--stagger: 0ms">Arya Technology · IA para Clínicas e Escritórios de Advocacia</p>
+          <h1 id="hero-title" class="hero-stagger" style="--stagger: 60ms">
             <span>Duas IAs.</span>
             <span class="gradient-text">Um só WhatsApp.</span>
           </h1>
-          <p class="hero-lead">
+          <p class="hero-lead hero-stagger" style="--stagger: 120ms">
             A <strong>Arya Atendente</strong> agenda, responde dúvidas e transfere para um humano quando necessário; no mesmo número, a <strong>Arya Assistente</strong> atua como copiloto do dono e da equipe — com Painel Web único, memória isolada por contato (LGPD) e controle humano a um clique.
           </p>
 
-          <div class="hero-cta-row">
+          <div class="hero-cta-row hero-stagger" style="--stagger: 170ms">
             <a class="btn main" href="https://wa.me/5511927456956?text=Ol%C3%A1%21%20Quero%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20da%20Arya%20Atendimento." target="_blank" rel="noopener noreferrer">
               <span>Pedir demonstração no WhatsApp</span>
               <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -100,98 +104,132 @@
             </a>
           </div>
 
-          <ul class="hero-invariants" aria-label="Garantias da plataforma">
+          <ul class="hero-invariants hero-stagger" style="--stagger: 220ms" aria-label="Garantias da plataforma">
             <li><span class="dot-ok" aria-hidden="true"></span>Mesmo número de WhatsApp</li>
             <li><span class="dot-ok" aria-hidden="true"></span>Memória isolada por contato (LGPD)</li>
             <li><span class="dot-ok" aria-hidden="true"></span>Controle humano a um clique</li>
           </ul>
         </div>
 
-        <!-- Simulador interativo horizontal -->
-        <aside class="routing-console fade-in visible" aria-label="Simulação ilustrativa do mesmo número com duas assistentes">
-          <div class="console-head">
-            <div class="console-number">
-              <span class="live-pill"><i class="spark" aria-hidden="true"></i>Simulação ilustrativa</span>
-              <span class="num console-phone" id="console-phone">WhatsApp da clínica (exemplo) · (11) 90000-0001</span>
-            </div>
-
-            <div class="scenario-switch" role="group" aria-label="Escolher exemplo de operação">
-              <button type="button" class="chip active" data-scenario="clinica" aria-pressed="true">Clínica</button>
-              <button type="button" class="chip" data-scenario="advocacia" aria-pressed="false">Advocacia</button>
-            </div>
+        <!-- Palco do Hero: cards flutuantes (desktop) + console com autoplay em tempo real -->
+        <div class="hero-stage hero-stagger" style="--stagger: 260ms">
+          <div class="hero-float-pill float-top" id="hero-float-booking" aria-hidden="true">
+            <span class="float-dot" id="hero-float-dot"></span>
+            <span id="hero-float-booking-text">Regra da Assistente em execução</span>
           </div>
 
-          <div class="console-role-tabs" role="group" aria-label="Alternar visão da conversa">
-            <button type="button" class="role-tab active" data-console-view="both" aria-pressed="true">Lado a lado</button>
-            <button type="button" class="role-tab" data-console-view="atendente" aria-pressed="false">Arya Atendente</button>
-            <button type="button" class="role-tab" data-console-view="assistente" aria-pressed="false">Arya Assistente</button>
-          </div>
-
-          <div class="console-lanes" data-view="both">
-            <!-- Canal 1: Dono / Equipe -> Arya Assistente -->
-            <div class="lane lane-assistente">
-              <div class="lane-head">
-                <div>
-                  <span class="lane-tag">Telefone autorizado · Dono</span>
-                  <strong class="lane-name">Arya Assistente</strong>
-                </div>
-                <span class="lane-badge violet">Copiloto</span>
+          <aside class="routing-console" id="routing-console" data-autoplay="running" data-phase="init" aria-label="Simulação automática em tempo real do mesmo número com duas assistentes">
+            <div class="console-head">
+              <div class="console-number">
+                <span class="live-pill"><i class="spark" aria-hidden="true"></i>Simulação ilustrativa ao vivo</span>
+                <span class="num console-phone" id="console-phone">WhatsApp da clínica (exemplo) · (11) 90000-0001</span>
               </div>
 
-              <div class="chat-stream">
-                <div class="bubble from-human">
-                  <span class="bubble-who">Você no WhatsApp</span>
-                  <p id="sim-owner-msg">Arya, a partir de hoje a consulta particular passou para R$ 420. Quantos atendimentos temos amanhã?</p>
+              <div class="console-controls">
+                <div class="scenario-switch" role="group" aria-label="Escolher exemplo de operação">
+                  <button type="button" class="chip active" data-scenario="clinica" aria-pressed="true">Clínica</button>
+                  <button type="button" class="chip" data-scenario="advocacia" aria-pressed="false">Advocacia</button>
                 </div>
-                <div class="bubble from-ai">
-                  <span class="bubble-who">Arya Assistente</span>
-                  <p id="sim-assistente-reply">Regra atualizada na base da Atendente. Amanhã há 9 horários confirmados e 2 aguardando confirmação.</p>
-                </div>
-              </div>
-
-              <div class="lane-action">
-                <button type="button" class="btn small sync-btn" id="sim-apply-btn" aria-pressed="false">
-                  <i class="spark" aria-hidden="true"></i>
-                  <span id="sim-apply-label">Simular regra aplicada na Atendente</span>
+                <button type="button" class="playback-btn" id="sim-toggle-play" aria-pressed="false" title="Pausar ou retomar simulação">
+                  <span id="sim-play-label">Pausar</span>
                 </button>
               </div>
             </div>
 
-            <!-- Conector central -->
-            <div class="lane-bridge" id="sim-bridge" aria-live="polite">
-              <span class="bridge-line" aria-hidden="true"></span>
-              <span class="bridge-status" id="sim-bridge-text">Mesma base · Pronta para sincronizar</span>
-              <span class="bridge-line" aria-hidden="true"></span>
+            <div class="console-role-tabs" role="group" aria-label="Alternar visão da conversa">
+              <button type="button" class="role-tab active" data-console-view="both" aria-pressed="true">Lado a lado</button>
+              <button type="button" class="role-tab" data-console-view="atendente" aria-pressed="false">Arya Atendente</button>
+              <button type="button" class="role-tab" data-console-view="assistente" aria-pressed="false">Arya Assistente</button>
             </div>
 
-            <!-- Canal 2: Cliente final -> Arya Atendente -->
-            <div class="lane lane-atendente">
-              <div class="lane-head">
-                <div>
-                  <span class="lane-tag">Cliente final</span>
-                  <strong class="lane-name">Arya Atendente</strong>
+            <div class="console-lanes" data-view="both">
+              <!-- Canal 1: Dono / Equipe -> Arya Assistente -->
+              <div class="lane lane-assistente">
+                <div class="lane-head">
+                  <div>
+                    <span class="lane-tag">Telefone autorizado · Dono</span>
+                    <strong class="lane-name">Arya Assistente</strong>
+                  </div>
+                  <span class="lane-badge violet">Copiloto</span>
                 </div>
-                <span class="lane-badge">Público</span>
+
+                <div class="chat-stream">
+                  <div class="bubble from-human">
+                    <span class="bubble-who">Você no WhatsApp</span>
+                    <p id="sim-owner-msg">Arya, a partir de hoje a consulta particular passou para R$ 420. Quantos atendimentos temos amanhã?</p>
+                  </div>
+                  <div class="bubble from-ai" id="sim-assistente-bubble">
+                    <span class="bubble-who">Arya Assistente</span>
+                    <div class="typing-dots" id="sim-assistente-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <p id="sim-assistente-reply"></p>
+                  </div>
+                </div>
+
+                <div class="lane-action">
+                  <button type="button" class="btn small sync-btn" id="sim-apply-btn" aria-pressed="false">
+                    <i class="spark" aria-hidden="true"></i>
+                    <span id="sim-apply-label">Aplicar regra e reiniciar cena</span>
+                  </button>
+                </div>
               </div>
 
-              <div class="chat-stream">
-                <div class="bubble from-human">
-                  <span class="bubble-who" id="sim-client-who">Paciente (exemplo)</span>
-                  <p id="sim-client-msg">Oi! Qual o valor da consulta particular e quais horários há quinta?</p>
+              <!-- Conector central animado -->
+              <div class="lane-bridge" id="sim-bridge" aria-live="polite">
+                <div class="bridge-track" aria-hidden="true">
+                  <span class="bridge-line"></span>
+                  <span class="bridge-packet"></span>
                 </div>
-                <div class="bubble from-ai" id="sim-atendente-bubble">
-                  <span class="bubble-who">Arya Atendente</span>
-                  <p id="sim-atendente-reply">A consulta particular é R$ 380. Tenho horários livres quinta às 10h e às 15h30. Qual você prefere?</p>
+                <span class="bridge-status" id="sim-bridge-text">Sincronizando base</span>
+                <div class="bridge-track" aria-hidden="true">
+                  <span class="bridge-line"></span>
                 </div>
               </div>
 
-              <div class="lane-foot">
-                <span>Memória isolada deste contato (LGPD)</span>
-                <span id="sim-guardrail-pill">Sem acesso a dados do dono</span>
+              <!-- Canal 2: Cliente final -> Arya Atendente -->
+              <div class="lane lane-atendente">
+                <div class="lane-head">
+                  <div>
+                    <span class="lane-tag">Cliente final</span>
+                    <strong class="lane-name">Arya Atendente</strong>
+                  </div>
+                  <span class="lane-badge">Público</span>
+                </div>
+
+                <div class="chat-stream atendente-stream">
+                  <div class="bubble from-human">
+                    <span class="bubble-who" id="sim-client-who">Paciente (exemplo)</span>
+                    <p id="sim-client-msg">Oi! Qual o valor da consulta particular e quais horários há quinta?</p>
+                  </div>
+                  <div class="bubble from-ai" id="sim-atendente-bubble" hidden>
+                    <span class="bubble-who">Arya Atendente</span>
+                    <div class="typing-dots" id="sim-atendente-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <p id="sim-atendente-reply"></p>
+                  </div>
+                  <div class="bubble from-human" id="sim-client-confirm-bubble" hidden>
+                    <span class="bubble-who" id="sim-client-who-2">Paciente (exemplo)</span>
+                    <p id="sim-client-confirm"></p>
+                  </div>
+                  <div class="bubble from-ai booked-bubble" id="sim-atendente-booked-bubble" hidden>
+                    <span class="bubble-who">Arya Atendente</span>
+                    <div class="typing-dots" id="sim-booked-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <p id="sim-atendente-booked"></p>
+                    <span class="booking-chip" id="sim-booking-chip" hidden></span>
+                  </div>
+                </div>
+
+                <div class="lane-foot">
+                  <span>Memória isolada deste contato (LGPD)</span>
+                  <span id="sim-guardrail-pill">Sem acesso a dados do dono</span>
+                </div>
               </div>
             </div>
+          </aside>
+
+          <div class="hero-float-pill float-bottom" aria-hidden="true">
+            <span class="float-shield">LGPD</span>
+            <span>Memória isolada por contato · zero vazamento</span>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
 
@@ -207,7 +245,7 @@
         </div>
 
         <div class="solution-grid">
-          <article class="pillar-card fade-in" style="--delay: 0ms">
+          <article class="pillar-card spotlight-card fade-in" style="--delay: 0ms">
             <div class="pillar-top">
               <span class="pillar-step num">01</span>
               <span class="pillar-tag">Cliente final</span>
@@ -223,7 +261,7 @@
             </ul>
           </article>
 
-          <article class="pillar-card fade-in" style="--delay: 70ms">
+          <article class="pillar-card spotlight-card fade-in" style="--delay: 70ms">
             <div class="pillar-top">
               <span class="pillar-step num">02</span>
               <span class="pillar-tag active-tag"><i class="spark" aria-hidden="true"></i>Dono e equipe</span>
@@ -239,7 +277,7 @@
             </ul>
           </article>
 
-          <article class="pillar-card fade-in" style="--delay: 140ms">
+          <article class="pillar-card spotlight-card fade-in" style="--delay: 140ms">
             <div class="pillar-top">
               <span class="pillar-step num">03</span>
               <span class="pillar-tag">Operação</span>
@@ -255,7 +293,7 @@
             </ul>
           </article>
 
-          <article class="pillar-card fade-in" style="--delay: 210ms">
+          <article class="pillar-card spotlight-card fade-in" style="--delay: 210ms">
             <div class="pillar-top">
               <span class="pillar-step num">04</span>
               <span class="pillar-tag">Privacidade</span>
@@ -360,7 +398,7 @@
         </div>
 
         <div class="trust-grid">
-          <article class="trust-card fade-in" style="--delay: 0ms">
+          <article class="trust-card spotlight-card fade-in" style="--delay: 0ms">
             <span class="trust-label">Trava de segurança clínica</span>
             <h3>Zero diagnóstico ou prescrição por IA</h3>
             <p>
@@ -372,7 +410,7 @@
             </div>
           </article>
 
-          <article class="trust-card fade-in" style="--delay: 80ms">
+          <article class="trust-card spotlight-card fade-in" style="--delay: 80ms">
             <span class="trust-label">Trava jurídica e ética</span>
             <h3>Sem promessa de resultado nem parecer autônomo</h3>
             <p>
@@ -384,7 +422,7 @@
             </div>
           </article>
 
-          <article class="trust-card fade-in" style="--delay: 160ms">
+          <article class="trust-card spotlight-card fade-in" style="--delay: 160ms">
             <span class="trust-label">Controle humano</span>
             <h3>Intervenção em um clique, sem atrito</h3>
             <p>
@@ -485,7 +523,7 @@
         </div>
 
         <div class="pricing-grid">
-          <article class="plan-card fade-in" style="--delay: 0ms">
+          <article class="plan-card spotlight-card fade-in" style="--delay: 0ms">
             <div class="plan-head">
               <span class="plan-name">Essencial</span>
               <p class="plan-sub">Para consultórios e escritórios em estruturação</p>
@@ -512,7 +550,7 @@
             </a>
           </article>
 
-          <article class="plan-card featured fade-in" style="--delay: 80ms">
+          <article class="plan-card featured spotlight-card fade-in" style="--delay: 80ms">
             <div class="plan-head">
               <div class="plan-title-row">
                 <span class="plan-name">Profissional</span>
@@ -542,7 +580,7 @@
             </a>
           </article>
 
-          <article class="plan-card fade-in" style="--delay: 160ms">
+          <article class="plan-card spotlight-card fade-in" style="--delay: 160ms">
             <div class="plan-head">
               <span class="plan-name">Clínica / Escritório</span>
               <p class="plan-sub">Para multiunidades, sócios e alto volume</p>
@@ -654,7 +692,7 @@
       </div>
     </section>
 
-    <!-- ==================== 7. CTA FINAL EM GRADIENTE VIOLETA (FIGMA) ==================== -->
+    <!-- ==================== 7. CTA FINAL EM GRADIENTE VIOLETA ==================== -->
     <section class="section surface-white final-cta-section" id="demonstracao" aria-labelledby="demo-title">
       <div class="container">
         <div class="demo-banner fade-in">

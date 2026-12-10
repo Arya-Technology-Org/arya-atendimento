@@ -1,4 +1,4 @@
-/* Arya Atendimento — Visual luminoso (Figma Make: lavanda claro + violeta) + Estrutura e Movimento (Docker Hub) */
+/* Arya Atendimento — Paleta Figma Make (lavanda + violeta) + Arquitetura Docker Hub + Movimento Linear/Stripe */
 :root {
   color-scheme: light;
   --bg: #FFFFFF;
@@ -27,6 +27,8 @@
   --radius-card: 16px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-docker: cubic-bezier(0.4, 0, 0.2, 1);
+  --scroll-progress: 0;
+  --hero-parallax: 0px;
 }
 
 *, *::before, *::after {
@@ -123,20 +125,49 @@ button {
   left: 16px;
 }
 
-/* ==================== ANIMAÇÕES ESTILO DOCKER HUB ==================== */
+/* ==================== SISTEMA DE MOVIMENTO (LINEAR / STRIPE + DOCKER) ==================== */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes grid-drift {
+    from { background-position: 0 0; }
+    to { background-position: 40px 40px; }
+  }
+
+  @keyframes arya-hero-enter {
     from {
-      background-position: 0 0;
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
     }
     to {
-      background-position: 40px 40px;
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
     }
   }
 
-  @keyframes arya-msg-swap {
+  @keyframes arya-float-a {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -6px, 0); }
+  }
+
+  @keyframes arya-float-b {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, 5px, 0); }
+  }
+
+  @keyframes arya-typing-dot {
+    0%, 80%, 100% { opacity: 0.28; transform: translateY(0); }
+    40% { opacity: 1; transform: translateY(-3px); }
+  }
+
+  @keyframes arya-packet-flow {
+    0% { top: 0%; opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { top: 82%; opacity: 0; }
+  }
+
+  @keyframes arya-bubble-in {
     from {
-      opacity: 0.45;
+      opacity: 0;
       transform: translateY(6px);
     }
     to {
@@ -160,12 +191,14 @@ button {
     }
   }
 
-  @keyframes arya-pulse-beam {
-    0%, 100% {
-      opacity: 0.72;
+  @keyframes arya-msg-swap {
+    from {
+      opacity: 0.45;
+      transform: translateY(6px);
     }
-    50% {
+    to {
       opacity: 1;
+      transform: translateY(0);
     }
   }
 
@@ -178,6 +211,11 @@ button {
       opacity: 1;
       transform: translateY(0);
     }
+  }
+
+  html.js .hero-stagger {
+    animation: arya-hero-enter 0.48s var(--ease-out) both;
+    animation-delay: var(--stagger, 0ms);
   }
 
   html.js .fade-in {
@@ -202,16 +240,49 @@ button {
     animation: grid-drift 22s linear infinite;
   }
 
-  .routing-console.is-swapping .chat-stream {
-    animation: arya-msg-swap 0.28s var(--ease-out);
+  .hero-aura {
+    transform: translate3d(0, var(--hero-parallax), 0);
+    will-change: transform;
+  }
+
+  .hero-stage {
+    transform: translate3d(0, calc(var(--hero-parallax) * -0.35), 0);
+  }
+
+  .float-top {
+    animation: arya-float-a 6.4s ease-in-out infinite;
+  }
+
+  .float-bottom {
+    animation: arya-float-b 7.2s ease-in-out infinite;
+  }
+
+  .typing-dots span {
+    animation: arya-typing-dot 1.05s ease-in-out infinite;
+  }
+
+  .typing-dots span:nth-child(2) {
+    animation-delay: 0.16s;
+  }
+
+  .typing-dots span:nth-child(3) {
+    animation-delay: 0.32s;
+  }
+
+  .lane-bridge.synced .bridge-packet {
+    animation: arya-packet-flow 1.25s var(--ease-out) infinite;
+  }
+
+  .bubble.anim-in {
+    animation: arya-bubble-in 0.26s var(--ease-out) both;
   }
 
   .bubble.just-updated {
     animation: arya-bubble-pop 0.55s var(--ease-out);
   }
 
-  .lane-bridge.synced .bridge-line {
-    animation: arya-pulse-beam 1.8s ease-in-out infinite;
+  .routing-console.is-swapping .chat-stream {
+    animation: arya-msg-swap 0.28s var(--ease-out);
   }
 
   [role="tabpanel"].panel-enter .vertical-card {
@@ -287,7 +358,7 @@ button {
 }
 
 .btn.ghost {
-  background: transparent;
+  background: rgba(255, 255, 255, 0.72);
   color: var(--ink);
   border-color: var(--line-hi);
 }
@@ -340,7 +411,7 @@ button {
   border-color: var(--violet);
 }
 
-/* ==================== SPARK & PILL ==================== */
+/* ==================== SPARK & PILLS ==================== */
 .spark {
   width: 7px;
   height: 7px;
@@ -365,7 +436,7 @@ button {
   white-space: nowrap;
 }
 
-/* ==================== HEADER ==================== */
+/* ==================== HEADER & BARRA DE PROGRESSO ==================== */
 .topbar {
   position: sticky;
   top: 0;
@@ -388,6 +459,23 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+}
+
+.scroll-progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.scroll-progress-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--violet-deep), var(--violet), var(--violet-hi));
+  transform-origin: left;
+  transform: scaleX(var(--scroll-progress));
 }
 
 .lockup {
@@ -493,11 +581,11 @@ button {
   border-bottom: 1px solid var(--line);
 }
 
-/* ==================== 1. HERO (FIGMA PALETTE + DOCKER DRIFT GRID) ==================== */
+/* ==================== 1. HERO COM IMPACTO IMEDIATO ==================== */
 .hero {
   position: relative;
   overflow: hidden;
-  padding: clamp(26px, 3.6vw, 44px) 0 clamp(32px, 4.2vw, 48px);
+  padding: clamp(26px, 3.6vw, 44px) 0 clamp(38px, 5vw, 58px);
   border-bottom: 1px solid var(--line);
   background:
     radial-gradient(at 82% 28%, #EDE3FF 0%, rgba(237, 227, 255, 0) 56%),
@@ -514,6 +602,30 @@ button {
   background-size: 40px 40px;
   mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.25) 75%, transparent 100%);
   pointer-events: none;
+}
+
+.hero-aura {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(56px);
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.aura-1 {
+  width: 420px;
+  height: 320px;
+  top: -80px;
+  right: 6%;
+  background: radial-gradient(circle, rgba(124, 77, 255, 0.22) 0%, transparent 70%);
+}
+
+.aura-2 {
+  width: 360px;
+  height: 280px;
+  bottom: 20px;
+  left: 4%;
+  background: radial-gradient(circle, rgba(100, 56, 222, 0.14) 0%, transparent 70%);
 }
 
 .hero-container {
@@ -604,13 +716,77 @@ button {
   flex: none;
 }
 
-/* ==================== CONSOLE INTERATIVO CLARO ==================== */
+/* ==================== PALCO DO HERO + CARDS FLUTUANTES ==================== */
+.hero-stage {
+  position: relative;
+  padding: 18px 0 16px;
+}
+
+.hero-float-pill {
+  position: absolute;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line-hi);
+  box-shadow: 0 10px 26px rgba(56, 30, 128, 0.12);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.float-top {
+  top: -10px;
+  right: 24px;
+}
+
+.float-bottom {
+  bottom: -10px;
+  left: 24px;
+}
+
+.float-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--violet);
+  box-shadow: 0 0 8px rgba(100, 56, 222, 0.5);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hero-float-pill.is-booked {
+  border-color: var(--ok-line);
+  background: rgba(236, 253, 245, 0.96);
+  color: var(--ok);
+}
+
+.hero-float-pill.is-booked .float-dot {
+  background: var(--ok);
+  box-shadow: 0 0 8px rgba(5, 150, 105, 0.45);
+}
+
+.float-shield {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--lavender-tint);
+  color: var(--violet-deep);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+/* ==================== CONSOLE AUTOPLAY ==================== */
 .routing-console {
   background: #FFFFFF;
   border: 1px solid var(--line);
   border-radius: 18px;
   padding: 18px 20px;
-  box-shadow: 0 20px 50px rgba(56, 30, 128, 0.08);
+  box-shadow: 0 22px 54px rgba(56, 30, 128, 0.10);
 }
 
 .console-head {
@@ -640,10 +816,39 @@ button {
   overflow-wrap: anywhere;
 }
 
+.console-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 .scenario-switch {
   display: flex;
   gap: 6px;
   flex-wrap: wrap;
+}
+
+.playback-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--lavender-soft);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--body-ink);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.playback-btn:hover {
+  border-color: var(--violet);
+  color: var(--violet-deep);
+}
+
+.playback-btn[aria-pressed="true"] {
+  background: var(--lavender-tint);
+  border-color: var(--violet);
+  color: var(--violet-deep);
 }
 
 .console-role-tabs {
@@ -688,7 +893,6 @@ button {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .lane-assistente {
@@ -735,13 +939,18 @@ button {
 .chat-stream {
   display: grid;
   gap: 8px;
+  align-content: start;
+}
+
+.atendente-stream {
+  min-height: 238px;
 }
 
 .bubble {
   border-radius: 11px;
-  padding: 10px 12px;
+  padding: 9px 12px;
   font-size: 13.5px;
-  line-height: 1.44;
+  line-height: 1.42;
   border: 1px solid var(--line);
   overflow-wrap: break-word;
   transition: border-color 0.22s ease, background-color 0.22s ease;
@@ -762,12 +971,49 @@ button {
   background: #EFE7FF;
 }
 
+.bubble.booked-bubble {
+  border-color: var(--ok-line);
+  background: #F4FDF9;
+}
+
 .bubble-who {
   display: block;
   font-size: 11px;
   font-weight: 600;
   color: var(--quiet);
   margin-bottom: 2px;
+}
+
+.typing-dots {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+.typing-dots.active {
+  display: inline-flex;
+}
+
+.typing-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--violet);
+}
+
+.booking-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 7px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--ok-soft);
+  border: 1px solid var(--ok-line);
+  color: var(--ok);
+  font-size: 11.5px;
+  font-weight: 600;
 }
 
 .lane-action {
@@ -806,20 +1052,43 @@ button {
   justify-content: center;
   gap: 8px;
   padding: 4px 2px;
-  max-width: 126px;
+  max-width: 122px;
+}
+
+.bridge-track {
+  position: relative;
+  width: 2px;
+  flex: 1;
+  min-height: 24px;
+  display: flex;
+  justify-content: center;
 }
 
 .bridge-line {
   width: 2px;
-  flex: 1;
-  min-height: 20px;
+  height: 100%;
   background: var(--line);
   border-radius: 2px;
   transition: background 0.25s ease;
 }
 
+.bridge-packet {
+  display: none;
+  position: absolute;
+  left: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--violet);
+  box-shadow: 0 0 10px rgba(100, 56, 222, 0.65);
+}
+
 .lane-bridge.synced .bridge-line {
   background: linear-gradient(180deg, var(--line), var(--violet), var(--line));
+}
+
+.lane-bridge.synced .bridge-packet {
+  display: block;
 }
 
 .bridge-status {
@@ -890,7 +1159,7 @@ button {
   font-size: 15.5px;
 }
 
-/* ==================== 2. SOLUTION (4 CARDS + PAINEL) ==================== */
+/* ==================== 2. SOLUTION + SPOTLIGHT CARDS (LINEAR/STRIPE) ==================== */
 .solution-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -901,6 +1170,8 @@ button {
 .pillar-card,
 .trust-card,
 .plan-card {
+  position: relative;
+  overflow: hidden;
   min-width: 0;
   background: #FFFFFF;
   border: 1px solid var(--line);
@@ -915,12 +1186,28 @@ button {
     border-color 0.24s var(--ease-out);
 }
 
-.pillar-card:hover,
-.trust-card:hover,
-.plan-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--line-hi);
-  box-shadow: 0 14px 32px rgba(84, 41, 198, 0.09);
+@media (hover: hover) {
+  .spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(100, 56, 222, 0.085), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.24s ease;
+    pointer-events: none;
+  }
+
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+
+  .pillar-card:hover,
+  .trust-card:hover,
+  .plan-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--line-hi);
+    box-shadow: 0 16px 34px rgba(84, 41, 198, 0.11);
+  }
 }
 
 .pillar-top {
@@ -1572,7 +1859,7 @@ button {
   font-size: 14px;
 }
 
-/* ==================== 7. CTA FINAL EM GRADIENTE VIOLETA (FIGMA) ==================== */
+/* ==================== 7. CTA FINAL EM GRADIENTE VIOLETA ==================== */
 .demo-banner {
   background: linear-gradient(115deg, #431EA8 0%, #6438DE 52%, #7C4DFF 100%);
   border-radius: 20px;
@@ -1700,7 +1987,7 @@ button {
   color: var(--violet-deep);
 }
 
-/* ==================== RESPONSIVO ==================== */
+/* ==================== RESPONSIVO & MOVIMENTO MAIS LEVE NO MOBILE ==================== */
 @media (max-width: 980px) {
   .trust-grid,
   .pricing-grid,
@@ -1719,7 +2006,7 @@ button {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 768px) {
   .topnav,
   .topbar-actions .btn.outline {
     display: none;
@@ -1727,6 +2014,32 @@ button {
 
   .menu-toggle {
     display: inline-flex;
+  }
+
+  /* Movimento mais leve no mobile: desativa parallax, cards flutuantes e drift de fundo */
+  .hero-float-pill,
+  .hero-aura {
+    display: none;
+  }
+
+  .hero-grid-bg {
+    animation: none !important;
+  }
+
+  .hero-stage {
+    padding: 0;
+    transform: none !important;
+  }
+
+  html.js .hero-stagger {
+    animation-duration: 0.3s;
+    animation-delay: 0ms;
+  }
+
+  html.js .fade-in {
+    translate: 0 10px;
+    transition-duration: 0.32s, 0.32s, 0.2s, 0.2s, 0.2s;
+    transition-delay: 0ms !important;
   }
 
   .console-role-tabs {
@@ -1737,17 +2050,30 @@ button {
     grid-template-columns: 1fr;
   }
 
+  .atendente-stream {
+    min-height: 0;
+  }
+
   .lane-bridge {
     flex-direction: row;
     max-width: none;
     padding: 0 4px;
   }
 
-  .bridge-line {
+  .bridge-track {
     width: auto;
     height: 2px;
     min-height: 2px;
     flex: 1;
+  }
+
+  .bridge-line {
+    width: 100%;
+    height: 2px;
+  }
+
+  .bridge-packet {
+    display: none !important;
   }
 
   .console-lanes[data-view="atendente"] .lane-assistente,

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#FAF7FF">
   <title>Arya Atendimento — Duas IAs. Um só WhatsApp.</title>
-  <meta name="description" content="Uma só base no WhatsApp para clínicas e escritórios de advocacia: a Arya Atendente atende clientes e a Arya Assistente opera como copiloto do dono e da equipe, com Painel Web e isolamento LGPD.">
+  <meta name="description" content="Uma só base no WhatsApp para clínicas e escritórios de advocacia: a Arya Atendimento fala com seus clientes e a Arya Copiloto atua junto ao dono e à equipe, com Painel Web e isolamento LGPD.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1024 1024%22 width=%22100%25%22 height=%22100%25%22%3E%3Cdefs%3E%3ClinearGradient id=%22bgGrad%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%235429C6%22 /%3E%3Cstop offset=%22100%25%22 stop-color=%22%237C4DFF%22 /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x=%2264%22 y=%2264%22 width=%22896%22 height=%22896%22 rx=%22220%22 fill=%22url(%23bgGrad)%22 /%3E%3Cpolygon points=%22602,320 820,700 710,700 546,418%22 fill=%22rgba(255,255,255,0.82)%22 /%3E%3Cpolygon points=%22234,700 370,700 602,320 470,320%22 fill=%22%23FFFFFF%22 /%3E%3Cpolygon points=%22500,582 637,582 628,608 658,650 612,650 592,700%22 fill=%22%23DDD1FF%22 /%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,7 +90,7 @@
             <span class="gradient-text">Um só WhatsApp.</span>
           </h1>
           <p class="hero-lead hero-stagger" style="--stagger: 120ms">
-            A <strong>Arya Atendente</strong> agenda, responde dúvidas e transfere para um humano quando necessário; no mesmo número, a <strong>Arya Assistente</strong> atua como copiloto do dono e da equipe — com Painel Web único, memória isolada por contato (LGPD) e controle humano a um clique.
+            A <strong>Arya Atendimento</strong> agenda, responde dúvidas e transfere para um humano quando necessário; no mesmo número, a <strong>Arya Copiloto</strong> atua com o dono e a equipe para ensinar e governar o atendimento — com Painel Web único, memória isolada por contato (LGPD) e controle humano a um clique.
           </p>
 
           <div class="hero-cta-row hero-stagger" style="--stagger: 170ms">
@@ -115,10 +115,10 @@
         <div class="hero-stage hero-stagger" style="--stagger: 260ms">
           <div class="hero-float-pill float-top" id="hero-float-booking" aria-hidden="true">
             <span class="float-dot" id="hero-float-dot"></span>
-            <span id="hero-float-booking-text">Regra da Assistente em execução</span>
+            <span id="hero-float-booking-text">Regra da Arya Copiloto em execução</span>
           </div>
 
-          <aside class="routing-console" id="routing-console" data-autoplay="running" data-phase="init" aria-label="Simulação automática em tempo real do mesmo número com duas assistentes">
+          <aside class="routing-console" id="routing-console" data-autoplay="running" data-phase="init" aria-label="Simulação automática em tempo real do mesmo número com Arya Copiloto e Arya Atendimento">
             <div class="console-head">
               <div class="console-number">
                 <span class="live-pill"><i class="spark" aria-hidden="true"></i>Simulação ilustrativa ao vivo</span>
@@ -138,19 +138,19 @@
 
             <div class="console-role-tabs" role="group" aria-label="Alternar visão da conversa">
               <button type="button" class="role-tab active" data-console-view="both" aria-pressed="true">Lado a lado</button>
-              <button type="button" class="role-tab" data-console-view="atendente" aria-pressed="false">Arya Atendente</button>
-              <button type="button" class="role-tab" data-console-view="assistente" aria-pressed="false">Arya Assistente</button>
+              <button type="button" class="role-tab" data-console-view="atendimento" aria-pressed="false">Arya Atendimento</button>
+              <button type="button" class="role-tab" data-console-view="copiloto" aria-pressed="false">Arya Copiloto</button>
             </div>
 
             <div class="console-lanes" data-view="both">
-              <!-- Canal 1: Dono / Equipe -> Arya Assistente -->
-              <div class="lane lane-assistente">
+              <!-- Canal 1: Dono / Equipe -> Arya Copiloto -->
+              <div class="lane lane-copiloto">
                 <div class="lane-head">
                   <div>
                     <span class="lane-tag">Telefone autorizado · Dono</span>
-                    <strong class="lane-name">Arya Assistente</strong>
+                    <strong class="lane-name">Arya Copiloto</strong>
                   </div>
-                  <span class="lane-badge violet">Copiloto</span>
+                  <span class="lane-badge violet">Executiva</span>
                 </div>
 
                 <div class="chat-stream">
@@ -158,10 +158,10 @@
                     <span class="bubble-who">Você no WhatsApp</span>
                     <p id="sim-owner-msg">Arya, a partir de hoje a consulta particular passou para R$ 420. Quantos atendimentos temos amanhã?</p>
                   </div>
-                  <div class="bubble from-ai" id="sim-assistente-bubble">
-                    <span class="bubble-who">Arya Assistente</span>
-                    <div class="typing-dots" id="sim-assistente-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                    <p id="sim-assistente-reply"></p>
+                  <div class="bubble from-ai" id="sim-copiloto-bubble">
+                    <span class="bubble-who">Arya Copiloto</span>
+                    <div class="typing-dots" id="sim-copiloto-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <p id="sim-copiloto-reply"></p>
                   </div>
                 </div>
 
@@ -185,34 +185,34 @@
                 </div>
               </div>
 
-              <!-- Canal 2: Cliente final -> Arya Atendente -->
-              <div class="lane lane-atendente">
+              <!-- Canal 2: Cliente final -> Arya Atendimento -->
+              <div class="lane lane-atendimento">
                 <div class="lane-head">
                   <div>
                     <span class="lane-tag">Cliente final</span>
-                    <strong class="lane-name">Arya Atendente</strong>
+                    <strong class="lane-name">Arya Atendimento</strong>
                   </div>
                   <span class="lane-badge">Público</span>
                 </div>
 
-                <div class="chat-stream atendente-stream">
+                <div class="chat-stream atendimento-stream">
                   <div class="bubble from-human">
                     <span class="bubble-who" id="sim-client-who">Paciente (exemplo)</span>
                     <p id="sim-client-msg">Oi! Qual o valor da consulta particular e quais horários há quinta?</p>
                   </div>
-                  <div class="bubble from-ai" id="sim-atendente-bubble" hidden>
-                    <span class="bubble-who">Arya Atendente</span>
-                    <div class="typing-dots" id="sim-atendente-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                    <p id="sim-atendente-reply"></p>
+                  <div class="bubble from-ai" id="sim-atendimento-bubble" hidden>
+                    <span class="bubble-who">Arya Atendimento</span>
+                    <div class="typing-dots" id="sim-atendimento-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <p id="sim-atendimento-reply"></p>
                   </div>
                   <div class="bubble from-human" id="sim-client-confirm-bubble" hidden>
                     <span class="bubble-who" id="sim-client-who-2">Paciente (exemplo)</span>
                     <p id="sim-client-confirm"></p>
                   </div>
-                  <div class="bubble from-ai booked-bubble" id="sim-atendente-booked-bubble" hidden>
-                    <span class="bubble-who">Arya Atendente</span>
+                  <div class="bubble from-ai booked-bubble" id="sim-atendimento-booked-bubble" hidden>
+                    <span class="bubble-who">Arya Atendimento</span>
                     <div class="typing-dots" id="sim-booked-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                    <p id="sim-atendente-booked"></p>
+                    <p id="sim-atendimento-booked"></p>
                     <span class="booking-chip" id="sim-booking-chip" hidden></span>
                   </div>
                 </div>
@@ -250,7 +250,7 @@
               <span class="pillar-step num">01</span>
               <span class="pillar-tag">Cliente final</span>
             </div>
-            <h3>Arya Atendente</h3>
+            <h3>Arya Atendimento</h3>
             <p>
               Recepciona pacientes e clientes 24h no WhatsApp da empresa. Responde dúvidas usando apenas a base aprovada por você, consulta disponibilidade, agenda horários e dispara lembretes automáticos.
             </p>
@@ -266,9 +266,9 @@
               <span class="pillar-step num">02</span>
               <span class="pillar-tag active-tag"><i class="spark" aria-hidden="true"></i>Dono e equipe</span>
             </div>
-            <h3>Arya Assistente</h3>
+            <h3>Arya Copiloto</h3>
             <p>
-              Identifica telefones autorizados no mesmo número de WhatsApp e entra no modo copiloto executivo. Resume o dia, consulta agendas e permite ensinar novas regras para a Atendente por mensagem direta.
+              Identifica telefones autorizados no mesmo número de WhatsApp e entra no modo executivo. Resume o dia, consulta agendas e permite ensinar e governar a Arya Atendimento por mensagem direta.
             </p>
             <ul class="check-list">
               <li>Ensina preços, horários, endereço e FAQs sem formulários</li>
@@ -325,7 +325,7 @@
               <div class="panel-nav-item current">Conversas <span class="mini-count num">2</span></div>
               <div class="panel-nav-item">Agenda</div>
               <div class="panel-nav-item">Conhecimento</div>
-              <div class="panel-nav-item">Arya Assistente</div>
+              <div class="panel-nav-item">Arya Copiloto</div>
               <div class="panel-nav-item">Equipe</div>
             </div>
 
@@ -367,7 +367,7 @@
               <div class="panel-detail-notes">
                 <div class="detail-note">
                   <span class="detail-label">Resumo gerado para a equipe</span>
-                  <p>Solicitou antecipar retorno clínico com documentação de exame. A Arya Atendente coletou o contexto inicial e transferiu para atendimento humano conforme regra de segurança.</p>
+                  <p>Solicitou antecipar retorno clínico com documentação de exame. A Arya Atendimento coletou o contexto inicial e transferiu para atendimento humano conforme regra de segurança.</p>
                 </div>
                 <div class="detail-meta-grid">
                   <div>
@@ -375,7 +375,7 @@
                     <strong>Google Calendar sincronizado</strong>
                   </div>
                   <div>
-                    <span class="detail-label">Regra definida na Assistente</span>
+                    <span class="detail-label">Regra definida na Arya Copiloto</span>
                     <strong>Tolerância de 15 min ativa</strong>
                   </div>
                 </div>
@@ -402,7 +402,7 @@
             <span class="trust-label">Trava de segurança clínica</span>
             <h3>Zero diagnóstico ou prescrição por IA</h3>
             <p>
-              Em saúde, nutrição e estética, a Arya Atendente nunca interpreta exames, não sugere medicamentos e não faz avaliação clínica. Sintomas urgentes ou dúvidas médicas são transferidos na hora para a equipe.
+              Em saúde, nutrição e estética, a Arya Atendimento nunca interpreta exames, não sugere medicamentos e não faz avaliação clínica. Sintomas urgentes ou dúvidas médicas são transferidos na hora para a equipe.
             </p>
             <div class="guardrail-example">
               <span>Resposta padrão no WhatsApp</span>
@@ -430,7 +430,7 @@
             </p>
             <div class="guardrail-example">
               <span>Princípio operacional</span>
-              <p>A assistente executa a rotina; o dono e a equipe mantêm a palavra final sobre toda a operação.</p>
+              <p>A IA executa a rotina; o dono e a equipe mantêm a palavra final sobre toda a operação.</p>
             </div>
           </article>
         </div>
@@ -518,7 +518,7 @@
           <p class="eyebrow">Planos mensais</p>
           <h2 id="planos-title">Preços claros pelo volume mensal de atendimentos</h2>
           <p class="section-lead">
-            Todos os planos incluem a Arya Atendente, a Arya Assistente no mesmo WhatsApp, Painel Web, agenda integrada e isolamento por contato.
+            Todos os planos incluem a Arya Atendimento e a Arya Copiloto no mesmo WhatsApp, Painel Web, agenda integrada e isolamento por contato.
           </p>
         </div>
 
@@ -538,7 +538,7 @@
 
             <ul class="plan-features">
               <li>1 número de WhatsApp conectado</li>
-              <li>Arya Atendente + Arya Assistente</li>
+              <li>Arya Atendimento + Arya Copiloto</li>
               <li>Painel Web completo com controle humano</li>
               <li>Agenda própria ou Google Calendar</li>
               <li>Lembretes automáticos e base de conhecimento</li>
@@ -636,10 +636,10 @@
           </details>
 
           <details>
-            <summary>Como a plataforma evita que um cliente fale com a assistente errada?</summary>
+            <summary>Como a plataforma evita que um cliente fale com a IA errada?</summary>
             <div class="faq-answer">
               <p>
-                Apenas os telefones cadastrados e autorizados no Painel Web acessam a Arya Assistente (a copiloto executiva). Qualquer outro contato que escreve para o mesmo número fala exclusivamente com a Arya Atendente, sem acesso a comandos internos nem à memória de terceiros.
+                Apenas os telefones cadastrados e autorizados no Painel Web acessam a Arya Copiloto (a copiloto executiva do dono e da equipe). Qualquer outro contato que escreve para o mesmo número fala exclusivamente com a Arya Atendimento, sem acesso a comandos internos nem à memória de terceiros.
               </p>
             </div>
           </details>
@@ -666,7 +666,7 @@
             <summary>Como os dados de pacientes e clientes ficam protegidos na LGPD?</summary>
             <div class="faq-answer">
               <p>
-                Cada empresa funciona em ambiente isolado (multi-tenant) e cada contato mantém memória própria, separada dos demais contatos. A Arya Atendente nunca cruza informações de um paciente ou cliente com outro atendimento.
+                Cada empresa funciona em ambiente isolado (multi-tenant) e cada contato mantém memória própria, separada dos demais contatos. A Arya Atendimento nunca cruza informações de um paciente ou cliente com outro atendimento.
               </p>
             </div>
           </details>
@@ -700,7 +700,7 @@
             <span class="demo-pill">Veja na prática · Atendimento comercial no WhatsApp</span>
             <h2 id="demo-title">Peça uma demonstração para a sua clínica ou escritório</h2>
             <p>
-              Converse diretamente com a Arya Technology pelo WhatsApp para ver a Arya Atendente, a Arya Assistente e o Painel Web aplicados ao seu fluxo de atendimento.
+              Converse diretamente com a Arya Technology pelo WhatsApp para ver a Arya Atendimento, a Arya Copiloto e o Painel Web aplicados ao seu fluxo de atendimento.
             </p>
           </div>
 

@@ -895,7 +895,7 @@ button {
   gap: 10px;
 }
 
-.lane-assistente {
+.lane-copiloto {
   border-color: var(--line-hi);
 }
 
@@ -942,7 +942,7 @@ button {
   align-content: start;
 }
 
-.atendente-stream {
+.atendimento-stream {
   min-height: 238px;
 }
 
@@ -2050,7 +2050,7 @@ button {
     grid-template-columns: 1fr;
   }
 
-  .atendente-stream {
+  .atendimento-stream {
     min-height: 0;
   }
 
@@ -2076,10 +2076,10 @@ button {
     display: none !important;
   }
 
-  .console-lanes[data-view="atendente"] .lane-assistente,
-  .console-lanes[data-view="atendente"] .lane-bridge,
-  .console-lanes[data-view="assistente"] .lane-atendente,
-  .console-lanes[data-view="assistente"] .lane-bridge {
+  .console-lanes[data-view="atendimento"] .lane-copiloto,
+  .console-lanes[data-view="atendimento"] .lane-bridge,
+  .console-lanes[data-view="copiloto"] .lane-atendimento,
+  .console-lanes[data-view="copiloto"] .lane-bridge {
     display: none;
   }
 

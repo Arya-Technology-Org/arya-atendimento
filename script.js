@@ -6,18 +6,18 @@
       phone: "WhatsApp da clínica (exemplo) · (11) 90000-0001",
       ownerMsg:
         "Arya, a partir de hoje a consulta particular passou para R$ 420. Quantos atendimentos temos amanhã?",
-      assistenteReply:
-        "Regra atualizada para R$ 420 na base da Atendente. Amanhã há 9 horários confirmados.",
+      copilotoReply:
+        "Regra atualizada para R$ 420 na base da Arya Atendimento. Amanhã há 9 horários confirmados.",
       clientWho: "Paciente (exemplo)",
       clientMsg:
         "Oi! Qual o valor da consulta particular e quais horários há quinta?",
-      atendenteReply:
+      atendimentoReply:
         "A consulta particular é R$ 420. Tenho horários livres quinta às 10h e às 15h30. Qual prefere?",
       clientConfirm: "Pode reservar quinta às 15h30, por favor!",
-      atendenteBooked:
+      atendimentoBooked:
         "Confirmado para quinta às 15h30. Lembrete automático programado antes da consulta.",
       bookingBadge: "Agendado · Quinta 15h30 · Google Calendar",
-      floatActive: "Regra aplicada em tempo real",
+      floatActive: "Regra da Arya Copiloto em execução",
       floatBooked: "Agendado · Quinta 15h30 (Google Calendar)",
       guardrail: "Sem acesso a dados do dono"
     },
@@ -25,18 +25,18 @@
       phone: "WhatsApp do escritório (exemplo) · (11) 90000-0002",
       ownerMsg:
         "Arya, inclua nas orientações que a reunião inicial trabalhista pode ser por vídeo. Quantas triagens entraram hoje?",
-      assistenteReply:
-        "Orientação de vídeo publicada na base da Atendente. Hoje entraram 6 triagens iniciais.",
+      copilotoReply:
+        "Orientação de vídeo publicada na base da Arya Atendimento. Hoje entraram 6 triagens iniciais.",
       clientWho: "Cliente (exemplo)",
       clientMsg:
         "Boa tarde! Quero agendar uma primeira conversa sobre direito trabalhista. Precisa ser presencial?",
-      atendenteReply:
+      atendimentoReply:
         "Você pode fazer a reunião inicial on-line por vídeo ou presencialmente. Há horários amanhã às 11h e às 16h. Qual prefere?",
       clientConfirm: "Quero amanhã às 11h por vídeo, obrigado!",
-      atendenteBooked:
+      atendimentoBooked:
         "Reunião reservada para amanhã às 11h por vídeo. O advogado responsável receberá o resumo inicial.",
       bookingBadge: "Reunião · Amanhã 11h · Vídeo",
-      floatActive: "Orientação aplicada na Atendente",
+      floatActive: "Orientação aplicada na Arya Atendimento",
       floatBooked: "Reunião agendada · Amanhã 11h (Vídeo)",
       guardrail: "Sem promessa de resultado de causa"
     }
@@ -50,8 +50,8 @@
   const consoleRoot = document.getElementById("routing-console");
   const consolePhone = document.getElementById("console-phone");
   const ownerMsgEl = document.getElementById("sim-owner-msg");
-  const assistenteDots = document.getElementById("sim-assistente-dots");
-  const assistenteReplyEl = document.getElementById("sim-assistente-reply");
+  const copilotoDots = document.getElementById("sim-copiloto-dots");
+  const copilotoReplyEl = document.getElementById("sim-copiloto-reply");
 
   const bridge = document.getElementById("sim-bridge");
   const bridgeText = document.getElementById("sim-bridge-text");
@@ -59,15 +59,15 @@
   const clientWhoEl = document.getElementById("sim-client-who");
   const clientWho2El = document.getElementById("sim-client-who-2");
   const clientMsgEl = document.getElementById("sim-client-msg");
-  const atendenteBubble = document.getElementById("sim-atendente-bubble");
-  const atendenteDots = document.getElementById("sim-atendente-dots");
-  const atendenteReplyEl = document.getElementById("sim-atendente-reply");
+  const atendimentoBubble = document.getElementById("sim-atendimento-bubble");
+  const atendimentoDots = document.getElementById("sim-atendimento-dots");
+  const atendimentoReplyEl = document.getElementById("sim-atendimento-reply");
 
   const clientConfirmBubble = document.getElementById("sim-client-confirm-bubble");
   const clientConfirmEl = document.getElementById("sim-client-confirm");
-  const bookedBubble = document.getElementById("sim-atendente-booked-bubble");
+  const bookedBubble = document.getElementById("sim-atendimento-booked-bubble");
   const bookedDots = document.getElementById("sim-booked-dots");
-  const bookedReplyEl = document.getElementById("sim-atendente-booked");
+  const bookedReplyEl = document.getElementById("sim-atendimento-booked");
   const bookingChip = document.getElementById("sim-booking-chip");
   const guardrailPill = document.getElementById("sim-guardrail-pill");
 
@@ -99,22 +99,22 @@
 
   function applyStaticComplete(s) {
     consoleRoot.setAttribute("data-phase", "booked");
-    assistenteDots.classList.remove("active");
-    assistenteReplyEl.textContent = s.assistenteReply;
+    copilotoDots.classList.remove("active");
+    copilotoReplyEl.textContent = s.copilotoReply;
     bridge.classList.add("synced");
     bridgeText.textContent = "Arya em ação · regra sincronizada";
 
-    atendenteBubble.removeAttribute("hidden");
-    atendenteBubble.classList.add("updated");
-    atendenteDots.classList.remove("active");
-    atendenteReplyEl.textContent = s.atendenteReply;
+    atendimentoBubble.removeAttribute("hidden");
+    atendimentoBubble.classList.add("updated");
+    atendimentoDots.classList.remove("active");
+    atendimentoReplyEl.textContent = s.atendimentoReply;
 
     clientConfirmBubble.removeAttribute("hidden");
     clientConfirmEl.textContent = s.clientConfirm;
 
     bookedBubble.removeAttribute("hidden");
     bookedDots.classList.remove("active");
-    bookedReplyEl.textContent = s.atendenteBooked;
+    bookedReplyEl.textContent = s.atendimentoBooked;
     bookingChip.removeAttribute("hidden");
     bookingChip.textContent = s.bookingBadge;
 
@@ -133,15 +133,15 @@
     clientMsgEl.textContent = s.clientMsg;
     guardrailPill.textContent = s.guardrail;
 
-    assistenteReplyEl.textContent = "";
-    assistenteDots.classList.remove("active");
+    copilotoReplyEl.textContent = "";
+    copilotoDots.classList.remove("active");
     bridge.classList.remove("synced");
     bridgeText.textContent = "Aguardando instrução do dono";
 
-    atendenteBubble.setAttribute("hidden", "");
-    atendenteBubble.classList.remove("updated", "just-updated", "anim-in");
-    atendenteDots.classList.remove("active");
-    atendenteReplyEl.textContent = "";
+    atendimentoBubble.setAttribute("hidden", "");
+    atendimentoBubble.classList.remove("updated", "just-updated", "anim-in");
+    atendimentoDots.classList.remove("active");
+    atendimentoReplyEl.textContent = "";
 
     clientConfirmBubble.setAttribute("hidden", "");
     clientConfirmBubble.classList.remove("anim-in");
@@ -203,13 +203,13 @@
       }
       startImmediately = false;
 
-      // 1. Arya Assistente digita resposta confirmando a regra
-      consoleRoot.setAttribute("data-phase", "assistente-typing");
-      assistenteDots.classList.add("active");
+      // 1. Arya Copiloto digita resposta confirmando a regra
+      consoleRoot.setAttribute("data-phase", "copiloto-typing");
+      copilotoDots.classList.add("active");
       await wait(520);
       if (!(await waitUnpaused(token))) return;
-      assistenteDots.classList.remove("active");
-      if (!(await typeText(assistenteReplyEl, s.assistenteReply, token, 18))) return;
+      copilotoDots.classList.remove("active");
+      if (!(await typeText(copilotoReplyEl, s.copilotoReply, token, 18))) return;
 
       // 2. Sincroniza a regra pela ponte violeta
       consoleRoot.setAttribute("data-phase", "syncing");
@@ -219,20 +219,20 @@
       await wait(650);
       if (!(await waitUnpaused(token))) return;
 
-      // 3. Arya Atendente responde cliente usando a regra recem-atualizada
-      consoleRoot.setAttribute("data-phase", "atendente-typing");
-      atendenteBubble.removeAttribute("hidden");
-      atendenteBubble.classList.add("updated", "anim-in");
-      atendenteDots.classList.add("active");
+      // 3. Arya Atendimento responde cliente usando a regra recem-atualizada
+      consoleRoot.setAttribute("data-phase", "atendimento-typing");
+      atendimentoBubble.removeAttribute("hidden");
+      atendimentoBubble.classList.add("updated", "anim-in");
+      atendimentoDots.classList.add("active");
       await wait(480);
       if (!(await waitUnpaused(token))) return;
-      atendenteDots.classList.remove("active");
-      if (!(await typeText(atendenteReplyEl, s.atendenteReply, token, 17))) return;
-      retriggerClass(atendenteBubble, "just-updated");
+      atendimentoDots.classList.remove("active");
+      if (!(await typeText(atendimentoReplyEl, s.atendimentoReply, token, 17))) return;
+      retriggerClass(atendimentoBubble, "just-updated");
       await wait(500);
       if (!(await waitUnpaused(token))) return;
 
-      // 4. Cliente escolhe horário -> Arya Atendente confirma agendamento
+      // 4. Cliente escolhe horário -> Arya Atendimento confirma agendamento
       consoleRoot.setAttribute("data-phase", "client-reply");
       clientConfirmBubble.removeAttribute("hidden");
       clientConfirmBubble.classList.add("anim-in");
@@ -247,7 +247,7 @@
       await wait(450);
       if (!(await waitUnpaused(token))) return;
       bookedDots.classList.remove("active");
-      if (!(await typeText(bookedReplyEl, s.atendenteBooked, token, 16))) return;
+      if (!(await typeText(bookedReplyEl, s.atendimentoBooked, token, 16))) return;
       bookingChip.removeAttribute("hidden");
       bookingChip.textContent = s.bookingBadge;
 
